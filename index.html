@@ -1,0 +1,3060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillThrill — Enterprise Software Engineering & CS Mastery</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Subtle Celebration Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        alabaster: '#F8FAFC',
+                        midnight: '#0B0F19',
+                        midnightCard: '#111827',
+                        midnightBorder: '#1E293B',
+                    },
+                    animation: {
+                        'shake': 'shake 0.35s cubic-bezier(.36,.07,.19,.97) both',
+                        'fade-in': 'fadeIn 0.2s ease-out',
+                    },
+                    keyframes: {
+                        shake: {
+                            '10%, 90%': { transform: 'translate3d(-1px, 0, 0)' },
+                            '20%, 80%': { transform: 'translate3d(2px, 0, 0)' },
+                            '30%, 50%, 70%': { transform: 'translate3d(-3px, 0, 0)' },
+                            '40%, 60%': { transform: 'translate3d(3px, 0, 0)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(4px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Refined Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(100, 116, 139, 0.28);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(79, 70, 229, 0.5);
+        }
+
+        /* Subtle Micro-Elevation for Enterprise Cards */
+        .enterprise-card {
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+        }
+        .enterprise-card:hover {
+            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+        }
+        .dark .enterprise-card:hover {
+            box-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Crisp Hairline Grid Background */
+        .bg-subtle-grid {
+            background-image: linear-gradient(to right, rgba(226, 232, 240, 0.45) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(226, 232, 240, 0.45) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .dark .bg-subtle-grid {
+            background-image: linear-gradient(to right, rgba(30, 41, 59, 0.35) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(30, 41, 59, 0.35) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body class="bg-alabaster text-slate-900 dark:bg-midnight dark:text-slate-100 font-sans antialiased selection:bg-indigo-600 selection:text-white min-h-screen flex flex-col bg-subtle-grid transition-colors duration-200">
+
+    <!-- ==================== EXECUTIVE SPLIT-SCREEN AUTHENTICATION GATE ==================== -->
+    <div id="auth-gate" class="min-h-screen w-full flex flex-col lg:flex-row bg-alabaster dark:bg-midnight">
+        
+        <!-- Left Panel: Brand Identity, Architectural Telemetry & Value Proposition -->
+        <div class="lg:w-[46%] xl:w-[48%] bg-white dark:bg-midnightCard border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-midnightBorder p-6 sm:p-10 lg:p-14 flex flex-col justify-between relative overflow-hidden">
+            <!-- Subtle Indigo Radial Accent -->
+            <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-indigo-500/10 dark:bg-indigo-500/15 blur-3xl"></div>
+            <div class="pointer-events-none absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-emerald-500/10 dark:bg-emerald-500/10 blur-3xl"></div>
+
+            <!-- Top Brand Header -->
+            <div class="relative z-10 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center text-white shadow-xs">
+                        <i data-lucide="terminal" class="w-4 h-4 stroke-[2.5]"></i>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span class="font-bold text-lg tracking-tight text-slate-900 dark:text-white">SkillThrill</span>
+                        <span class="font-mono text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700">Enterprise</span>
+                    </div>
+                </div>
+
+                <!-- Mobile Theme Toggle -->
+                <button onclick="toggleTheme()" class="lg:hidden p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-midnightBorder transition-colors" title="Toggle Theme">
+                    <i data-lucide="moon" class="auth-theme-icon w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Center Value Proposition & Live Curriculum Telemetry -->
+            <div class="relative z-10 my-10 lg:my-0 space-y-6 max-w-lg">
+                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200/80 dark:border-indigo-500/25 text-indigo-700 dark:text-indigo-300 font-mono text-[11px] font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
+                    <span>SOFTWARE ENGINEERING WORKSPACE • V2.4</span>
+                </div>
+
+                <div class="space-y-3">
+                    <h1 class="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-slate-900 dark:text-white leading-[1.18]">
+                        Practical Mastery for Software Engineers
+                    </h1>
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Build real-world depth across algorithms, backend architecture, relational query tuning, and distributed systems through hands-on code checks.
+                    </p>
+                </div>
+
+                <!-- Live Platform Telemetry Metrics -->
+                <div class="grid grid-cols-3 gap-3 pt-1">
+                    <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/90 dark:border-slate-800">
+                        <div class="font-mono text-lg sm:text-xl font-bold text-slate-900 dark:text-white">04</div>
+                        <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">Career Tracks</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/90 dark:border-slate-800">
+                        <div class="font-mono text-lg sm:text-xl font-bold text-indigo-600 dark:text-indigo-400">12</div>
+                        <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">Core Modules</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/90 dark:border-slate-800">
+                        <div class="font-mono text-lg sm:text-xl font-bold text-emerald-600 dark:text-emerald-400">100%</div>
+                        <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">Code Verified</div>
+                    </div>
+                </div>
+
+                <!-- Feature Highlights -->
+                <div class="space-y-2.5 pt-2 border-t border-slate-200/80 dark:border-slate-800">
+                    <div class="flex items-center gap-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                        <div class="w-6 h-6 rounded-md bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+                        </div>
+                        <span>Java DSA, SQL Tuning &amp; Distributed System Design Labs</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                        <div class="w-6 h-6 rounded-md bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                        </div>
+                        <span>Verified Skill Milestones, Cohort Benchmarks &amp; XP Tracking</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                        <div class="w-6 h-6 rounded-md bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
+                        </div>
+                        <span>Daily Engineering Goals &amp; Study Streak Tracking</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Security & Compliance Footer -->
+            <div class="relative z-10 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-4 border-t border-slate-200/70 dark:border-slate-800">
+                <span class="font-mono text-[11px]">ENCRYPTED WORKSPACE • LOCAL STORAGE</span>
+                <span class="hidden sm:inline font-mono text-[11px]">© 2026 SkillThrill</span>
+            </div>
+        </div>
+
+        <!-- Right Panel: Interactive Auth Card -->
+        <div class="flex-1 flex flex-col justify-center items-center p-6 sm:p-10 relative">
+            
+            <!-- Desktop Top-Right Theme Switcher -->
+            <div class="hidden lg:flex absolute top-6 right-8 items-center gap-2">
+                <span class="font-mono text-[11px] text-slate-400">Appearance</span>
+                <button onclick="toggleTheme()" class="p-2 rounded-lg bg-white dark:bg-midnightCard text-slate-600 dark:text-slate-300 hover:border-indigo-500 border border-slate-200 dark:border-midnightBorder shadow-2xs transition-colors" title="Switch Light / Midnight Dark Theme">
+                    <i data-lucide="moon" class="auth-theme-icon w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="w-full max-w-md space-y-5">
+                
+                <!-- Quick Guest Workspace Access Card -->
+                <div class="p-4 rounded-xl bg-white dark:bg-midnightCard border border-indigo-200 dark:border-indigo-500/35 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-0.5">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                            <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Quick Access</span>
+                        </div>
+                        <div class="text-xs font-bold text-slate-900 dark:text-white">Ritika Raj • B.Tech CSE (SDE Track)</div>
+                        <div class="text-[11px] text-slate-500 dark:text-slate-400">Continue with an active learner profile &amp; unlocked modules</div>
+                    </div>
+                    <button type="button" onclick="loginDemoWorkspace()" class="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs shadow-xs whitespace-nowrap flex items-center justify-center gap-1.5 transition-colors">
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        <span>Continue as Guest</span>
+                    </button>
+                </div>
+
+                <!-- Main Authentication Card -->
+                <div class="bg-white dark:bg-midnightCard border border-slate-200 dark:border-midnightBorder rounded-2xl p-6 sm:p-7 shadow-xs space-y-5">
+                    
+                    <!-- Segmented Tab Switcher -->
+                    <div class="grid grid-cols-2 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                        <button type="button" id="auth-tab-signin" onclick="switchAuthMode('signin')" class="py-2 rounded-md text-xs font-semibold transition-all bg-white dark:bg-midnightCard text-slate-900 dark:text-white shadow-2xs">
+                            Sign In
+                        </button>
+                        <button type="button" id="auth-tab-signup" onclick="switchAuthMode('signup')" class="py-2 rounded-md text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
+                            Create Account
+                        </button>
+                    </div>
+
+                    <!-- Inline Validation Alert -->
+                    <div id="auth-error-box" class="hidden p-3 rounded-lg bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs flex items-start gap-2">
+                        <i data-lucide="alert-circle" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                        <span id="auth-error-text">Please check your credentials.</span>
+                    </div>
+
+                    <!-- SIGN IN FORM -->
+                    <form id="form-signin" onsubmit="handleSignInSubmit(event)" class="space-y-4">
+                        <div>
+                            <label for="signin-email" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Work or Institutional Email</label>
+                            <input id="signin-email" type="email" required placeholder="ritika.raj@university.edu" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all" />
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="signin-password" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Password</label>
+                                <button type="button" onclick="fillDemoCredentials()" class="text-[11px] font-medium text-indigo-600 dark:text-indigo-400 hover:underline">Use saved login</button>
+                            </div>
+                            <div class="relative">
+                                <input id="signin-password" type="password" required minlength="4" placeholder="••••••••" class="w-full pl-3.5 pr-10 py-2.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all" />
+                                <button type="button" onclick="togglePasswordVisibility('signin-password', 'signin-eye')" class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200" aria-label="Toggle Password Visibility">
+                                    <i id="signin-eye" data-lucide="eye" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                                <input id="signin-remember" type="checkbox" checked class="w-4 h-4 rounded border-slate-300 dark:border-slate-700 text-indigo-600 focus:ring-indigo-600/20" />
+                                <span class="text-xs text-slate-600 dark:text-slate-400">Keep me signed in</span>
+                            </label>
+                            <span class="font-mono text-[11px] text-slate-400">SSL Secured</span>
+                        </div>
+
+                        <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white font-semibold text-sm shadow-xs transition-colors flex items-center justify-center gap-2">
+                            <span>Sign In to Workspace</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+
+                    <!-- CREATE ACCOUNT FORM -->
+                    <form id="form-signup" onsubmit="handleSignUpSubmit(event)" class="hidden space-y-3.5">
+                        <div>
+                            <label for="signup-name" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Full Name</label>
+                            <input id="signup-name" type="text" required maxlength="32" placeholder="Ritika Raj" class="w-full px-3.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all" />
+                        </div>
+
+                        <div>
+                            <label for="signup-email" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Institutional / Work Email</label>
+                            <input id="signup-email" type="email" required placeholder="ritika.raj@engineering.org" class="w-full px-3.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all" />
+                        </div>
+
+                        <div>
+                            <label for="signup-track" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Primary Engineering Track</label>
+                            <select id="signup-track" class="w-full px-3.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all">
+                                <option value="track-1">SDE / Java DSA Track (Track 01)</option>
+                                <option value="track-2">Full-Stack &amp; Backend Architecture (Track 02)</option>
+                                <option value="track-3">Distributed Systems &amp; System Design (Track 03)</option>
+                                <option value="track-4">Applied AI &amp; Engineering Core (Track 04)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="signup-password" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Create Password</label>
+                            <div class="relative">
+                                <input id="signup-password" type="password" required minlength="6" placeholder="Min. 6 characters" class="w-full pl-3.5 pr-10 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20 transition-all" />
+                                <button type="button" onclick="togglePasswordVisibility('signup-password', 'signup-eye')" class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200" aria-label="Toggle Password Visibility">
+                                    <i id="signup-eye" data-lucide="eye" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-2.5 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-xs transition-colors flex items-center justify-center gap-2">
+                            <span>Create Learner Account</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+
+                    <!-- SSO Divider -->
+                    <div class="relative flex items-center py-0.5">
+                        <div class="flex-grow border-t border-slate-200 dark:border-slate-800"></div>
+                        <span class="shrink mx-3 font-mono text-[10px] uppercase tracking-wider text-slate-400">Or Continue With</span>
+                        <div class="flex-grow border-t border-slate-200 dark:border-slate-800"></div>
+                    </div>
+
+                    <!-- Quick SSO Buttons -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <button type="button" onclick="loginWithSSO('GitHub')" class="py-2 px-3 rounded-lg bg-slate-50 hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center justify-center gap-2 transition-colors">
+                            <i data-lucide="github" class="w-4 h-4"></i>
+                            <span>GitHub</span>
+                        </button>
+                        <button type="button" onclick="loginWithSSO('Google')" class="py-2 px-3 rounded-lg bg-slate-50 hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center justify-center gap-2 transition-colors">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81Z"/></svg>
+                            <span>Google</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== AUTHENTICATED APPLICATION SHELL ==================== -->
+    <div id="app-shell" class="hidden flex-1 flex flex-col">
+
+    <!-- ==================== EXECUTIVE TELEMETRY HEADER ==================== -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-midnightCard/90 backdrop-blur-md border-b border-slate-200 dark:border-midnightBorder">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            
+            <!-- Left: Brand Identity + Mobile Sidebar Toggle -->
+            <div class="flex items-center gap-3">
+                <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-midnightBorder" aria-label="Toggle Menu">
+                    <i data-lucide="menu" class="w-4 h-4"></i>
+                </button>
+
+                <div onclick="switchTab('learning-path')" class="flex items-center gap-2.5 cursor-pointer group">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white shadow-sm group-hover:bg-indigo-500 transition-colors">
+                        <i data-lucide="terminal" class="w-4 h-4 stroke-[2.5]"></i>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span class="font-bold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">SkillThrill</span>
+                        <span class="hidden sm:inline-block font-mono text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700">Enterprise</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Telemetry Metrics & Executive Profile -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                
+                <!-- Double XP Booster Active Indicator -->
+                <div id="header-boost-pill" class="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/30 text-indigo-700 dark:text-indigo-300 font-mono text-xs font-semibold" title="2x XP Study Booster Active">
+                    <i data-lucide="zap" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400"></i>
+                    <span>2X XP (<span id="header-boost-count">0</span>)</span>
+                </div>
+
+                <!-- Study Streak -->
+                <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-50/80 dark:bg-amber-500/10 border border-amber-200/80 dark:border-amber-500/25 text-amber-700 dark:text-amber-400 font-mono text-xs font-semibold" title="Consecutive Active Study Days">
+                    <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-600 dark:text-amber-400"></i>
+                    <span id="stat-streak">4</span><span class="hidden sm:inline text-[11px] font-sans font-medium opacity-80">d</span>
+                    <span id="streak-pass-badge" class="hidden ml-0.5 px-1 rounded bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[10px]" title="Streak Protection Pass Equipped">PASS</span>
+                </div>
+
+                <!-- Skill Credits -->
+                <div onclick="switchTab('rewards-store')" class="cursor-pointer hover:border-amber-400 dark:hover:border-amber-500/50 transition-colors flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-mono text-xs font-semibold" title="Skill Credits (Redeem in Rewards & Perks)">
+                    <i data-lucide="award" class="w-3.5 h-3.5 text-amber-600 dark:text-amber-400"></i>
+                    <span id="stat-credits">240</span>
+                    <span class="hidden md:inline font-sans text-[11px] text-slate-500 dark:text-slate-400 font-medium">CR</span>
+                </div>
+
+                <!-- Focus Tokens (5/5) -->
+                <div onclick="switchTab('rewards-store')" class="cursor-pointer hover:border-indigo-400 dark:hover:border-indigo-500/50 transition-colors flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-mono text-xs font-semibold" title="Focus Tokens (5/5 Capacity)">
+                    <i data-lucide="cpu" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400"></i>
+                    <span id="stat-tokens">5</span><span class="text-slate-400">/5</span>
+                </div>
+
+                <div class="hidden sm:block h-5 w-[1px] bg-slate-200 dark:bg-midnightBorder mx-0.5"></div>
+
+                <!-- Learner Profile Capsule -->
+                <div onclick="openEditProfileModal()" class="cursor-pointer flex items-center gap-2.5 pl-1.5 pr-2.5 py-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/80 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-all" title="Click to Edit Learner Profile">
+                    <div id="header-initials" class="w-7 h-7 rounded-md bg-slate-900 dark:bg-indigo-600 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                        RR
+                    </div>
+                    <div class="hidden md:flex flex-col min-w-[125px]">
+                        <div class="flex items-center justify-between gap-2">
+                            <span id="header-username" class="text-xs font-semibold text-slate-900 dark:text-white truncate max-w-[95px]">Ritika Raj</span>
+                            <span class="font-mono text-[10px] font-semibold text-indigo-600 dark:text-indigo-400">LVL <span id="header-level">1</span></span>
+                        </div>
+                        <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden mt-1">
+                            <div id="header-xp-bar" class="h-full bg-indigo-600 dark:bg-indigo-500 rounded-full transition-all duration-500" style="width: 30%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sound Toggle -->
+                <button onclick="toggleSound()" class="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-midnightBorder transition-colors" title="Toggle Audio Feedback">
+                    <i id="icon-sound" data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+
+                <!-- Theme Toggle -->
+                <button onclick="toggleTheme()" class="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-midnightBorder transition-colors" title="Switch Light / Midnight Dark Theme">
+                    <i id="icon-theme" data-lucide="moon" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN APPLICATION SHELL ==================== -->
+    <div class="flex-1 max-w-[1440px] w-full mx-auto flex relative">
+
+        <!-- MOBILE SIDEBAR OVERLAY -->
+        <div id="mobile-sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 z-30 bg-slate-900/40 backdrop-blur-xs hidden lg:hidden"></div>
+
+        <!-- FIXED / COLLAPSIBLE LEFT NAVIGATION SIDEBAR -->
+        <aside id="left-sidebar" class="fixed lg:sticky top-16 left-0 z-30 h-[calc(100vh-4rem)] w-64 shrink-0 bg-white dark:bg-midnightCard border-r border-slate-200 dark:border-midnightBorder flex flex-col justify-between p-4 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out overflow-y-auto">
+            <div class="space-y-6">
+                <!-- Primary Navigation -->
+                <div>
+                    <div class="px-2.5 mb-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">Workspace</div>
+                    <nav class="space-y-1">
+                        <button onclick="switchTab('learning-path')" data-nav="learning-path" class="nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-colors bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">
+                            <span class="flex items-center gap-2.5">
+                                <i data-lucide="git-branch" class="w-4 h-4"></i>
+                                <span>Learning Path</span>
+                            </span>
+                            <span id="sidebar-path-progress" class="font-mono text-[11px] text-indigo-600 dark:text-indigo-400">0/12</span>
+                        </button>
+
+                        <button onclick="switchTab('practice-studio')" data-nav="practice-studio" class="nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">
+                            <span class="flex items-center gap-2.5">
+                                <i data-lucide="code-2" class="w-4 h-4"></i>
+                                <span>Practice & Assessments</span>
+                            </span>
+                        </button>
+
+                        <button onclick="switchTab('daily-objectives')" data-nav="daily-objectives" class="nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">
+                            <span class="flex items-center gap-2.5">
+                                <i data-lucide="check-square" class="w-4 h-4"></i>
+                                <span>Daily Objectives</span>
+                            </span>
+                            <span id="nav-obj-badge" class="hidden w-2 h-2 rounded-full bg-amber-500"></span>
+                        </button>
+
+                        <button onclick="switchTab('peer-benchmarks')" data-nav="peer-benchmarks" class="nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">
+                            <span class="flex items-center gap-2.5">
+                                <i data-lucide="bar-chart-2" class="w-4 h-4"></i>
+                                <span>Peer Benchmarks</span>
+                            </span>
+                        </button>
+
+                        <button onclick="switchTab('rewards-store')" data-nav="rewards-store" class="nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">
+                            <span class="flex items-center gap-2.5">
+                                <i data-lucide="gift" class="w-4 h-4"></i>
+                                <span>Rewards & Perks</span>
+                            </span>
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- Track Progress Breakdown -->
+                <div>
+                    <div class="px-2.5 mb-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-400">Career Tracks</div>
+                    <div id="sidebar-track-summary" class="space-y-1">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Learner Telemetry Summary & Session Controls -->
+            <div class="pt-4 mt-6 border-t border-slate-200 dark:border-midnightBorder space-y-2.5">
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800 space-y-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold text-slate-900 dark:text-white truncate" id="sidebar-user-fullname">Ritika Raj</div>
+                            <div class="font-mono text-[10px] text-slate-500 dark:text-slate-400 truncate" id="sidebar-user-email">ritika.raj@skillthrill.io</div>
+                        </div>
+                        <button onclick="openEditProfileModal()" class="text-[11px] font-medium text-indigo-600 dark:text-indigo-400 hover:underline shrink-0">Edit</button>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-1.5">
+                        <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-500/25 truncate" id="sidebar-title-display">B.Tech CSE • SDE Track</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200/70 dark:border-slate-800">
+                        <div>
+                            <div class="font-mono text-xs font-bold text-slate-900 dark:text-white" id="sidebar-total-xp">0 XP</div>
+                            <div class="text-[10px] text-slate-500">Cumulative XP</div>
+                        </div>
+                        <div>
+                            <div class="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400" id="sidebar-accuracy">100%</div>
+                            <div class="text-[10px] text-slate-500">Check Accuracy</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-1.5">
+                    <button onclick="promptResetProgress()" class="py-1.5 px-2.5 rounded-lg text-xs font-medium text-slate-500 hover:text-amber-600 dark:text-slate-400 dark:hover:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-500/10 border border-transparent hover:border-amber-200/70 dark:hover:border-amber-500/20 flex items-center justify-center gap-1.5 transition-colors" title="Reset Telemetry">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        <span>Reset</span>
+                    </button>
+                    <button onclick="signOutUser()" class="py-1.5 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-rose-600 dark:text-slate-300 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 border border-slate-200/80 dark:border-slate-800 flex items-center justify-center gap-1.5 transition-colors" title="Sign Out to Login Screen">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                        <span>Sign Out</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN WORKSPACE VIEWPORT -->
+        <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 space-y-6">
+
+            <!-- ==================== VIEW 1: LEARNING PATH ==================== -->
+            <section id="view-learning-path" class="space-y-6 animate-fade-in">
+                
+                <!-- Executive Status & Resume Banner -->
+                <div class="bg-white dark:bg-midnightCard border border-slate-200 dark:border-midnightBorder rounded-xl p-5 sm:p-6 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                    <div class="space-y-1.5 max-w-2xl">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200/80 dark:border-indigo-500/25 text-indigo-700 dark:text-indigo-300 font-mono text-[11px] font-semibold">
+                                <span class="w-1.5 h-1.5 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
+                                <span id="hero-track-tag">Track 01 • Active</span>
+                            </span>
+                            <span id="hero-difficulty-tag" class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">Foundational</span>
+                        </div>
+                        <h1 id="hero-next-title" class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+                            Continue: Java Arrays, Hashing & Complexity
+                        </h1>
+                        <p id="hero-next-desc" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Complete technical modules and verified code assessments to earn XP, build your streak, and unlock senior engineering tracks.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+                        <div class="px-3.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 flex items-center justify-between sm:justify-start gap-4">
+                            <div>
+                                <div class="text-[10px] font-mono uppercase text-slate-400">Curriculum</div>
+                                <div class="font-mono text-sm font-bold text-slate-900 dark:text-white"><span id="hero-completed-count">0</span> / 12 Modules</div>
+                            </div>
+                            <div class="w-16 h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div id="hero-overall-bar" class="h-full bg-emerald-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <button onclick="launchNextActiveModule()" class="px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-xs flex items-center justify-center gap-2 transition-colors">
+                            <i data-lucide="play" class="w-4 h-4 fill-white"></i>
+                            <span>Resume Module</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Structured 4 Career-Aligned Tracks Container -->
+                <div id="tracks-roadmap-container" class="space-y-6">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </section>
+
+            <!-- ==================== VIEW 2: PRACTICE & ASSESSMENTS ==================== -->
+            <section id="view-practice-studio" class="hidden space-y-6 animate-fade-in">
+                <div class="bg-white dark:bg-midnightCard border border-slate-200 dark:border-midnightBorder rounded-xl p-5 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-midnightBorder">
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">Practice & Technical Assessments</h2>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-0.5">Launch any unlocked module directly in the interactive Assessment Studio to review concepts or re-verify mastery.</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <select id="practice-filter-select" onchange="renderPracticeCatalog()" class="px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:border-indigo-500">
+                                <option value="all">All Engineering Tracks</option>
+                                <option value="track-1">Track 1: Java DSA</option>
+                                <option value="track-2">Track 2: Full-Stack & Backend</option>
+                                <option value="track-3">Track 3: Distributed Systems</option>
+                                <option value="track-4">Track 4: Applied AI & CS Core</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="practice-catalog-grid" class="mt-5 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== VIEW 3: DAILY OBJECTIVES & MILESTONE BADGES ==================== -->
+            <section id="view-daily-objectives" class="hidden space-y-6 animate-fade-in">
+                <!-- Daily Engineering Objectives -->
+                <div class="bg-white dark:bg-midnightCard border border-slate-200 dark:border-midnightBorder rounded-xl p-5 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 border-b border-slate-200 dark:border-midnightBorder">
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">Daily Engineering Objectives</h2>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-0.5">Complete daily consistency targets to claim Skill Credits and bonus XP.</p>
+                        </div>
+                        <span class="self-start sm:self-center font-mono text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
+                            Cycle: 24h Rolling
+                        </span>
+                    </div>
+
+                    <div id="objectives-list-container" class="mt-5 space-y-3">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Verified Milestone Credentials -->
+                <div class="bg-white dark:bg-midnightCard border border-slate-200 dark:border-midnightBorder rounded-xl p-5 sm:p-6">
+                    <div class="pb-5 border-b border-slate-200 dark:border-midnightBorder">
+                        <h2 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">Verified Milestone Badges</h2>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-0.5">Permanent technical credentials awarded for completing tracks, high-accuracy streaks, and XP milestones.</p>
+                    </div>
+
+                    <div id="milestone-badges-grid" class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== VIEW 4: PEER COHORT BENCHMARKS ==================== -->
+            <section id="view-peer-benchmarks" class="hidden space-y-6 animate-fade-in">
+                <div class="bg-white dark:bg-midnightCard border border-slate-200 dark:border-midnightBorder rounded-xl p-5 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-midnightBorder">
+                        <div>
+                            <div class="flex items-center gap-2.5">
+                                <h2 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">Engineering Cohort Benchmarks</h2>
+                                <span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/25">Q4 Cohort</span>
+                            </div>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-0.5">Live telemetry ranking comparing cumulative XP, active study streak, and modules mastered.</p>
+                        </div>
+                        <div class="flex items-center gap-3 px-4 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                            <span class="text-xs text-slate-500 dark:text-slate-400">Your Standing</span>
+                            <span id="benchmark-user-rank" class="font-mono text-lg font-bold text-indigo-600 dark:text-indigo-400">#4</span>
+                        </div>
+                    </div>
+
+                    <!-- Responsive Tabular Ranking -->
+                    <div class="mt-5 overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-200 dark:border-midnightBorder font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                                    <th class="py-3 px-4">Rank</th>
+                                    <th class="py-3 px-4">Engineer</th>
+                                    <th class="py-3 px-4">Mastery Tier</th>
+                                    <th class="py-3 px-4 text-right">Modules</th>
+                                    <th class="py-3 px-4 text-right">Streak</th>
+                                    <th class="py-3 px-4 text-right">Total XP</th>
+                                </tr>
+                            </thead>
+                            <tbody id="benchmarks-table-body" class="divide-y divide-slate-200/70 dark:divide-slate-800 text-sm">
+                                <!-- Rendered via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== VIEW 5: REWARDS & PERKS STORE ==================== -->
+            <section id="view-rewards-store" class="hidden space-y-6 animate-fade-in">
+                <div class="bg-white dark:bg-midnightCard border border-slate-200 dark:border-midnightBorder rounded-xl p-5 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-midnightBorder">
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">Rewards & Study Perks</h2>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-0.5">Redeem earned Skill Credits for Focus Token refills, streak protection, XP accelerators, and verified profile titles.</p>
+                        </div>
+                        <div class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 text-amber-800 dark:text-amber-300 font-mono text-sm font-bold">
+                            <i data-lucide="award" class="w-4 h-4 text-amber-600 dark:text-amber-400"></i>
+                            <span id="store-credits-balance">240</span> Credits
+                        </div>
+                    </div>
+
+                    <div class="mt-6">
+                        <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Study Utilities & Boosters</h3>
+                        <div id="store-utilities-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+
+                    <div class="mt-8">
+                        <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Verified Profile Titles</h3>
+                        <div id="store-titles-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    </div> <!-- END #app-shell -->
+
+    <!-- ==================== INTERACTIVE LEARNING & ASSESSMENT STUDIO MODAL ==================== -->
+    <div id="studio-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-2 sm:p-5">
+        <div class="bg-white dark:bg-midnightCard border border-slate-200 dark:border-midnightBorder w-full max-w-5xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[94vh]">
+            
+            <!-- Studio Top Header -->
+            <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-900/90 border-b border-slate-200 dark:border-midnightBorder flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3 min-w-0">
+                    <button onclick="closeStudioModal()" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors" title="Close Studio">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span id="studio-track-label" class="font-mono text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 truncate">Track 01</span>
+                            <span class="text-slate-300 dark:text-slate-700">/</span>
+                            <span id="studio-module-title" class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">Module Title</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step Progress & Telemetry -->
+                <div class="flex items-center gap-3 shrink-0">
+                    <div class="hidden sm:flex items-center gap-2">
+                        <span id="studio-step-text" class="font-mono text-xs text-slate-500 dark:text-slate-400">Step 1/3</span>
+                        <div class="w-28 h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                            <div id="studio-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 33%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Streak Multiplier Indicator -->
+                    <div id="studio-streak-badge" class="hidden px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300 font-mono text-[11px] font-semibold">
+                        <span id="studio-streak-text">2x Streak</span>
+                    </div>
+
+                    <!-- Focus Tokens Remaining -->
+                    <div class="flex items-center gap-1 px-2.5 py-1 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-xs font-semibold text-slate-800 dark:text-slate-200" title="Focus Tokens Remaining">
+                        <i data-lucide="cpu" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400"></i>
+                        <span id="studio-tokens-count">5</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Studio Main Workspace (Split / Stepped View) -->
+            <div id="studio-body" class="flex-1 overflow-y-auto">
+                <!-- Dynamically rendered: Step 1 Technical Brief, Step 2..N Assessment Split View, or Final Summary -->
+            </div>
+
+            <!-- Inline Technical Explanation Banner -->
+            <div id="studio-feedback-banner" class="hidden px-6 py-3.5 border-t transition-all">
+                <div class="flex items-start gap-3">
+                    <div id="studio-feedback-icon" class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 mt-0.5"></div>
+                    <div class="min-w-0 flex-1">
+                        <div id="studio-feedback-title" class="text-sm font-bold"></div>
+                        <p id="studio-feedback-desc" class="text-xs sm:text-sm mt-0.5 leading-relaxed opacity-95"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Studio Action Footer -->
+            <div class="px-6 py-3.5 bg-slate-50 dark:bg-slate-900/90 border-t border-slate-200 dark:border-midnightBorder flex items-center justify-between gap-4">
+                <div id="studio-footer-meta" class="font-mono text-xs text-slate-500 dark:text-slate-400">
+                    Reward: <span class="text-indigo-600 dark:text-indigo-400 font-semibold">+50 XP</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <button id="studio-secondary-btn" onclick="handleStudioSecondary()" class="hidden px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold transition-colors">
+                        Review Brief
+                    </button>
+                    <button id="studio-primary-btn" onclick="handleStudioPrimary()" class="px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors">
+                        Proceed to Assessment
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CUSTOM DIALOG MODAL (Profile / Confirmations) ==================== -->
+    <div id="dialog-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-midnightCard border border-slate-200 dark:border-midnightBorder w-full max-w-md rounded-xl p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 id="dialog-title" class="text-base font-bold text-slate-900 dark:text-white">Dialog Title</h3>
+                <button onclick="closeDialogModal()" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="dialog-content" class="text-sm text-slate-600 dark:text-slate-300"></div>
+            <div id="dialog-actions" class="flex justify-end gap-2 pt-2"></div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION STACK ==================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== JAVASCRIPT APPLICATION ENGINE ==================== -->
+    <script>
+        /* =========================================================================
+           1. WEB AUDIO SYNTHESIZER (SoundFX)
+           ========================================================================= */
+        const SoundFX = {
+            ctx: null,
+            muted: false,
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) this.ctx = new AudioCtx();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume().catch(() => {});
+                }
+            },
+            playTone(freq, type = 'sine', duration = 0.08, volume = 0.05, delay = 0) {
+                if (this.muted) return;
+                try {
+                    this.init();
+                    if (!this.ctx) return;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+                    gain.gain.setValueAtTime(volume, this.ctx.currentTime + delay);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + delay + duration);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(this.ctx.currentTime + delay);
+                    osc.stop(this.ctx.currentTime + delay + duration);
+                } catch (e) { /* Ignore audio block */ }
+            },
+            click() {
+                this.playTone(620, 'sine', 0.045, 0.035);
+            },
+            success() {
+                this.playTone(523.25, 'triangle', 0.09, 0.05, 0);
+                this.playTone(659.25, 'triangle', 0.12, 0.05, 0.07);
+            },
+            error() {
+                this.playTone(220, 'sawtooth', 0.12, 0.04, 0);
+                this.playTone(185, 'sawtooth', 0.14, 0.04, 0.09);
+            },
+            complete() {
+                this.playTone(523.25, 'triangle', 0.1, 0.05, 0);
+                this.playTone(659.25, 'triangle', 0.1, 0.05, 0.08);
+                this.playTone(783.99, 'triangle', 0.18, 0.06, 0.16);
+            }
+        };
+
+        /* =========================================================================
+           2. ENTERPRISE CURRICULUM DATA (4 Tracks • 12 Verified Modules)
+           ========================================================================= */
+        const TRACKS = [
+            {
+                id: 'track-1',
+                code: 'TRACK 01',
+                title: 'Core Data Structures & Algorithms',
+                subtitle: 'Asymptotic complexity, hash-based lookups, graph traversals, and dynamic programming.',
+                icon: 'cpu',
+                modules: [
+                    {
+                        id: 't1-m1',
+                        title: 'Java Arrays, Hashing & O(n) Lookups',
+                        difficulty: 'Foundational',
+                        duration: '12 min',
+                        xpReward: 50,
+                        creditReward: 30,
+                        brief: {
+                            heading: 'Eliminating Quadratic Scans with Hash Tables',
+                            summary: 'Replacing nested O(n²) array scans with a single-pass HashMap reduces lookup time to amortized O(1) by trading auxiliary O(n) heap space for constant-time index retrieval.',
+                            language: 'Java 21',
+                            code: `public int[] twoSum(int[] nums, int target) {\n    Map<Integer, Integer> seen = new HashMap<>();\n    for (int i = 0; i < nums.length; i++) {\n        int complement = target - nums[i];\n        if (seen.containsKey(complement)) {\n            return new int[] { seen.get(complement), i };\n        }\n        seen.put(nums[i], i);\n    }\n    return new int[0];\n}`,
+                            takeaways: [
+                                'Amortized O(1) get/put operations when hash collisions remain low.',
+                                'Single-pass complement lookup avoids matching an element with itself.',
+                                'Space complexity scales linearly at O(n) in the worst case.'
+                            ]
+                        },
+                        questions: [
+                            {
+                                type: 'mcq',
+                                prompt: 'What is the time and auxiliary space complexity of the single-pass HashMap Two-Sum implementation?',
+                                options: [
+                                    'Time: O(n), Auxiliary Space: O(n)',
+                                    'Time: O(n log n), Auxiliary Space: O(1)',
+                                    'Time: O(n²), Auxiliary Space: O(n)',
+                                    'Time: O(1), Auxiliary Space: O(n)'
+                                ],
+                                answer: 0,
+                                explanation: 'Each of the n elements is visited once with O(1) amortized HashMap operations, storing up to n entries in memory.'
+                            },
+                            {
+                                type: 'fill',
+                                prompt: 'Complete the HashMap method call used to check if the complement exists in O(1) time:',
+                                codeBefore: 'if (seen.',
+                                codeAfter: '(complement)) { return new int[]{ seen.get(complement), i }; }',
+                                placeholder: 'methodName',
+                                validAnswers: ['containsKey'],
+                                explanation: 'Map.containsKey(key) inspects the hash bucket directly in amortized O(1) time without scanning values.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 't1-m2',
+                        title: 'Trees, Level-Order BFS & Graph Traversal',
+                        difficulty: 'Intermediate',
+                        duration: '15 min',
+                        xpReward: 65,
+                        creditReward: 40,
+                        brief: {
+                            heading: 'Iterative Breadth-First Search with FIFO Queues',
+                            summary: 'Level-order traversal processes nodes wave-by-wave using an ArrayDeque FIFO queue, guaranteeing shortest path discovery in unweighted graphs and trees.',
+                            language: 'Java 21',
+                            code: `public List<List<Integer>> levelOrder(TreeNode root) {\n    List<List<Integer>> levels = new ArrayList<>();\n    if (root == null) return levels;\n    Queue<TreeNode> queue = new ArrayDeque<>();\n    queue.offer(root);\n    while (!queue.isEmpty()) {\n        int size = queue.size();\n        List<Integer> current = new ArrayList<>(size);\n        for (int i = 0; i < size; i++) {\n            TreeNode node = queue.poll();\n            current.add(node.val);\n            if (node.left != null) queue.offer(node.left);\n            if (node.right != null) queue.offer(node.right);\n        }\n        levels.add(current);\n    }\n    return levels;\n}`,
+                            takeaways: [
+                                'Capturing queue.size() before the inner loop isolates each tree depth level.',
+                                'ArrayDeque outperforms LinkedList due to cache-friendly contiguous array backing.',
+                                'Peak queue memory is O(w), where w is the maximum tree width (up to n/2).'
+                            ]
+                        },
+                        questions: [
+                            {
+                                type: 'mcq',
+                                prompt: 'Why is `int size = queue.size();` captured before the inner `for` loop in level-order BFS?',
+                                options: [
+                                    'Because child nodes are enqueued during the loop, which would otherwise mix levels',
+                                    'To prevent NullPointerException on leaf nodes',
+                                    'To convert the BFS traversal into Depth-First Search',
+                                    'Because ArrayDeque automatically clears after each iteration'
+                                ],
+                                answer: 0,
+                                explanation: 'Snapshotting queue.size() freezes the boundary of the current depth level while children for the next level are appended.'
+                            },
+                            {
+                                type: 'fill',
+                                prompt: 'Complete the FIFO queue method that retrieves and removes the head node:',
+                                codeBefore: 'TreeNode node = queue.',
+                                codeAfter: '();',
+                                placeholder: 'method',
+                                validAnswers: ['poll', 'remove'],
+                                explanation: 'Queue.poll() dequeues the oldest element at the front of the FIFO queue in O(1) time.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 't1-m3',
+                        title: 'Dynamic Programming & State Memoization',
+                        difficulty: 'Advanced',
+                        duration: '18 min',
+                        xpReward: 80,
+                        creditReward: 50,
+                        brief: {
+                            heading: 'Bottom-Up Tabulation with O(1) Space Optimization',
+                            summary: 'When overlapping subproblems exhibit optimal substructure, bottom-up tabulation eliminates recursion stack overhead and compresses 1D state arrays into constant variables.',
+                            language: 'Java 21',
+                            code: `public int climbStairs(int n) {\n    if (n <= 2) return n;\n    int prev2 = 1;\n    int prev1 = 2;\n    for (int i = 3; i <= n; i++) {\n        int current = prev1 + prev2;\n        prev2 = prev1;\n        prev1 = current;\n    }\n    return prev1;\n}`,
+                            takeaways: [
+                                'Transforms exponential O(2ⁿ) naive recursion into linear O(n) execution.',
+                                'Rolling state variables reduce auxiliary space from O(n) to O(1).',
+                                'Avoids StackOverflowError for large input bounds.'
+                            ]
+                        },
+                        questions: [
+                            {
+                                type: 'mcq',
+                                prompt: 'Which two properties must a problem satisfy to be solved effectively with Dynamic Programming?',
+                                options: [
+                                    'Overlapping subproblems and optimal substructure',
+                                    'Sorted input elements and unique keys',
+                                    'Directed acyclic edges and negative weights',
+                                    'Constant branching factor and balanced depth'
+                                ],
+                                answer: 0,
+                                explanation: 'Optimal substructure allows global optima to be built from local optima, while overlapping subproblems make caching worthwhile.'
+                            },
+                            {
+                                type: 'fill',
+                                prompt: 'Complete the recurrence relation for step `i` in the space-optimized DP loop:',
+                                codeBefore: 'int current = prev1 + ',
+                                codeAfter: ';',
+                                placeholder: 'variable',
+                                validAnswers: ['prev2'],
+                                explanation: 'Each step can be reached from either (i - 1) or (i - 2), summing prev1 and prev2.'
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'track-2',
+                code: 'TRACK 02',
+                title: 'Full-Stack & Backend Architecture',
+                subtitle: 'Idempotent REST APIs, relational B+ tree indexing, and distributed cache invalidation.',
+                icon: 'server',
+                modules: [
+                    {
+                        id: 't2-m1',
+                        title: 'Idempotent REST APIs & HTTP Semantics',
+                        difficulty: 'Foundational',
+                        duration: '12 min',
+                        xpReward: 55,
+                        creditReward: 35,
+                        brief: {
+                            heading: 'Safe Retries in Distributed Client-Server Networks',
+                            summary: 'Network timeouts often leave clients unsure whether a mutation succeeded. Idempotency keys guarantee that retrying a payment or order creation request produces the exact same side effect once.',
+                            language: 'HTTP / Spring Boot',
+                            code: `@PostMapping("/v1/transfers")\npublic ResponseEntity<Transfer> createTransfer(\n        @RequestHeader("Idempotency-Key") String key,\n        @RequestBody TransferRequest req) {\n    return transferService.executeOnce(key, req)\n        .map(existing -> ResponseEntity.ok(existing))\n        .orElseGet(() -> ResponseEntity.status(201).body(transferService.commit(key, req)));\n}`,
+                            takeaways: [
+                                'GET, PUT, and DELETE are naturally idempotent; POST requires an explicit Idempotency-Key.',
+                                'HTTP 201 Created signals initial resource creation, while 200 OK returns cached replay state.',
+                                'Store idempotency records with a TTL in Redis or a unique SQL constraint.'
+                            ]
+                        },
+                        questions: [
+                            {
+                                type: 'mcq',
+                                prompt: 'Why must POST endpoints use an `Idempotency-Key` header in financial or order-processing APIs?',
+                                options: [
+                                    'To ensure retried requests after a network timeout do not execute duplicate mutations',
+                                    'To bypass TLS encryption overhead on mobile clients',
+                                    'To force browsers to cache POST responses indefinitely',
+                                    'To automatically paginate large JSON arrays'
+                                ],
+                                answer: 0,
+                                explanation: 'Unlike PUT or DELETE, POST is not idempotent by HTTP specification; an idempotency key deduplicates retried writes.'
+                            },
+                            {
+                                type: 'fill',
+                                prompt: 'Enter the standard HTTP status code returned when a new resource is successfully created:',
+                                codeBefore: 'ResponseEntity.status(',
+                                codeAfter: ').body(createdResource);',
+                                placeholder: 'code',
+                                validAnswers: ['201'],
+                                explanation: 'HTTP 201 Created indicates that the request succeeded and led to the creation of a new resource.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 't2-m2',
+                        title: 'Relational B+ Trees & SQL Query Tuning',
+                        difficulty: 'Intermediate',
+                        duration: '16 min',
+                        xpReward: 70,
+                        creditReward: 40,
+                        brief: {
+                            heading: 'Composite Index Column Ordering & Index-Only Scans',
+                            summary: 'Relational engines organize indexes as balanced B+ trees. Column order in a composite index governs leftmost prefix matching and eliminates expensive table heap lookups.',
+                            language: 'PostgreSQL',
+                            code: `-- Leftmost prefix: (tenant_id, status, created_at)\nCREATE INDEX idx_orders_tenant_status_date\nON orders (tenant_id, status, created_at DESC)\nINCLUDE (total_cents);\n\nEXPLAIN ANALYZE\nSELECT created_at, total_cents FROM orders\nWHERE tenant_id = 'org_92' AND status = 'PAID';`,
+                            takeaways: [
+                                'Equality predicates (tenant_id, status) belong before range/sort columns (created_at).',
+                                'INCLUDE columns enable Index-Only Scans without touching main heap pages.',
+                                'Avoid wrapping indexed columns in functions like LOWER(email) unless using an expression index.'
+                            ]
+                        },
+                        questions: [
+                            {
+                                type: 'mcq',
+                                prompt: 'In a composite B+ tree index on `(tenant_id, status, created_at)`, which filter benefits most from the index?',
+                                options: [
+                                    'WHERE tenant_id = ? AND status = ?',
+                                    'WHERE created_at > ? without tenant_id or status',
+                                    'WHERE LOWER(tenant_id) = ?',
+                                    'WHERE status LIKE "%PAID%"'
+                                ],
+                                answer: 0,
+                                explanation: 'B+ tree composite indexes match from the leftmost column onward; filtering on tenant_id and status traverses the tree directly.'
+                            },
+                            {
+                                type: 'fill',
+                                prompt: 'Complete the PostgreSQL command used to inspect actual runtime execution plan and row timings:',
+                                codeBefore: '',
+                                codeAfter: ' ANALYZE SELECT * FROM orders WHERE tenant_id = \'org_92\';',
+                                placeholder: 'KEYWORD',
+                                validAnswers: ['EXPLAIN'],
+                                explanation: 'EXPLAIN ANALYZE executes the query and reports actual planner costs, index scans, and execution milliseconds.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 't2-m3',
+                        title: 'Redis Caching & Stampede Prevention',
+                        difficulty: 'Advanced',
+                        duration: '16 min',
+                        xpReward: 80,
+                        creditReward: 50,
+                        brief: {
+                            heading: 'Cache-Aside Pattern with Jittered TTLs',
+                            summary: 'Cache-aside decouples application caching from primary storage. Adding randomized TTL jitter prevents synchronized key expirations from triggering a thundering herd against the database.',
+                            language: 'TypeScript / Redis',
+                            code: `async function getProfile(userId: string): Promise<UserProfile> {\n    const cacheKey = \`profile:\${userId}\`;\n    const cached = await redis.get(cacheKey);\n    if (cached) return JSON.parse(cached);\n\n    const profile = await db.users.findById(userId);\n    const jitter = Math.floor(Math.random() * 60);\n    await redis.set(cacheKey, JSON.stringify(profile), { EX: 300 + jitter });\n    return profile;\n}`,
+                            takeaways: [
+                                'Cache-aside populates Redis lazily on cache misses.',
+                                'Randomized TTL jitter spreads key expirations evenly over time.',
+                                'Invalidate or update cache keys atomically upon primary database writes.'
+                            ]
+                        },
+                        questions: [
+                            {
+                                type: 'mcq',
+                                prompt: 'Why do production systems add random jitter to Redis cache TTL expiration values?',
+                                options: [
+                                    'To prevent mass simultaneous expirations from causing a database thundering herd',
+                                    'To compress JSON strings inside Redis memory',
+                                    'To guarantee strong serializable isolation across shards',
+                                    'To disable LRU eviction policies'
+                                ],
+                                answer: 0,
+                                explanation: 'TTL jitter staggers cache expiration timestamps so thousands of keys do not expire and query the database at the exact same millisecond.'
+                            },
+                            {
+                                type: 'fill',
+                                prompt: 'Complete the Redis SET option flag used to specify expiration in seconds:',
+                                codeBefore: 'await redis.set(cacheKey, payload, { ',
+                                codeAfter: ': 300 + jitter });',
+                                placeholder: 'FLAG',
+                                validAnswers: ['EX'],
+                                explanation: 'The EX option sets the key time-to-live (TTL) in seconds.'
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'track-3',
+                code: 'TRACK 03',
+                title: 'Distributed Systems & System Design',
+                subtitle: 'Consistent hashing, event-driven streaming with Kafka, and fault-tolerant resilience.',
+                icon: 'network',
+                modules: [
+                    {
+                        id: 't3-m1',
+                        title: 'Consistent Hashing & Token Bucket Rate Limiting',
+                        difficulty: 'Foundational',
+                        duration: '14 min',
+                        xpReward: 60,
+                        creditReward: 35,
+                        brief: {
+                            heading: 'Minimizing Key Remapping & Protecting API Gateways',
+                            summary: 'Consistent hashing maps both nodes and keys onto a 32-bit hash ring with virtual nodes, ensuring adding or removing a server remaps only K/N keys instead of invalidating the entire cluster.',
+                            language: 'System Design',
+                            code: `// Token Bucket Refill Calculation\nconst elapsedSec = (now - bucket.lastRefill) / 1000;\nconst refilled = Math.min(CAPACITY, bucket.tokens + elapsedSec * REFILL_RATE);\nif (refilled >= 1) {\n    bucket.tokens = refilled - 1;\n    bucket.lastRefill = now;\n    return ALLOW_REQUEST; // HTTP 200\n}\nreturn RATE_LIMITED; // HTTP 429 Too Many Requests`,
+                            takeaways: [
+                                'Virtual nodes balance load distribution evenly across heterogeneous hardware.',
+                                'Token Bucket permits controlled traffic bursts up to bucket capacity.',
+                                'Exceeding rate limits returns HTTP 429 with a Retry-After header.'
+                            ]
+                        },
+                        questions: [
+                            {
+                                type: 'mcq',
+                                prompt: 'What is the primary advantage of Consistent Hashing over modulo `hash(key) % N` when scaling cache nodes?',
+                                options: [
+                                    'Only K/N keys need to be remapped when a node joins or leaves the cluster',
+                                    'It eliminates the need for network serialization',
+                                    'It guarantees zero hash collisions across all keys',
+                                    'It stores all replicas on a single primary coordinator'
+                                ],
+                                answer: 0,
+                                explanation: 'With modulo hashing, changing N remaps almost every key; consistent hashing restricts movement solely to the affected ring arc.'
+                            },
+                            {
+                                type: 'fill',
+                                prompt: 'Enter the HTTP status code returned when a client exceeds the API rate limiter quota:',
+                                codeBefore: 'return RATE_LIMITED; // HTTP ',
+                                codeAfter: ' Too Many Requests',
+                                placeholder: 'code',
+                                validAnswers: ['429'],
+                                explanation: 'HTTP 429 Too Many Requests signals that the user has sent too many requests in a given window.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 't3-m2',
+                        title: 'Event-Driven Streaming & Apache Kafka',
+                        difficulty: 'Intermediate',
+                        duration: '16 min',
+                        xpReward: 75,
+                        creditReward: 45,
+                        brief: {
+                            heading: 'Partitioned Append-Only Logs & Consumer Groups',
+                            summary: 'Kafka achieves horizontal throughput by splitting topics into ordered, immutable partitions. Partition keys route related events (e.g., same orderId) to the exact same partition to preserve strict ordering.',
+                            language: 'Kafka Architecture',
+                            code: `ProducerRecord<String, Event> record = new ProducerRecord<>(\n    "billing.events",\n    event.customerId(), // Partition key preserves per-customer order\n    event\n);\nkafkaProducer.send(record);`,
+                            takeaways: [
+                                'Ordering is guaranteed strictly within a single partition, not across an entire topic.',
+                                'Maximum parallelism inside one consumer group equals the topic partition count.',
+                                'Consumer offsets track committed read positions independently per consumer group.'
+                            ]
+                        },
+                        questions: [
+                            {
+                                type: 'mcq',
+                                prompt: 'If a Kafka topic has 6 partitions and a consumer group spins up 8 consumer instances, what happens?',
+                                options: [
+                                    '6 consumers process 1 partition each, and 2 consumers remain idle as standbys',
+                                    'All 8 consumers read concurrently from every partition',
+                                    'Kafka automatically splits the topic into 8 partitions',
+                                    'The broker rejects the 7th and 8th consumers with an error'
+                                ],
+                                answer: 0,
+                                explanation: 'A single partition can only be assigned to one consumer within the same consumer group to preserve message ordering.'
+                            },
+                            {
+                                type: 'fill',
+                                prompt: 'What is the monotonically increasing integer ID assigned to each message within a Kafka partition?',
+                                codeBefore: 'consumer.commitSync(); // Commits partition ',
+                                codeAfter: ' position',
+                                placeholder: 'term',
+                                validAnswers: ['offset'],
+                                explanation: 'Each record in a Kafka partition is uniquely identified by its sequential offset.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 't3-m3',
+                        title: 'CAP Theorem, Quorum & Circuit Breakers',
+                        difficulty: 'Advanced',
+                        duration: '18 min',
+                        xpReward: 85,
+                        creditReward: 55,
+                        brief: {
+                            heading: 'Surviving Network Partitions & Cascading Failures',
+                            summary: 'Under a network partition (P), distributed datastores must choose between linearizable Consistency (CP) or Availability (AP). Meanwhile, Circuit Breakers trip open when downstream latency spikes to prevent thread-pool exhaustion.',
+                            language: 'Resilience Pattern',
+                            code: `// Strict Quorum Read/Write Rule (N replicas)\n// R + W > N ensures read and write replica sets overlap\nconst N = 3, W = 2, R = 2; // 2 + 2 > 3 (Strong consistency with 1 node fault tolerance)`,
+                            takeaways: [
+                                'Network partitions are inevitable in distributed systems; design explicitly for CP or AP.',
+                                'Quorum condition R + W > N guarantees at least one replica holds the latest write.',
+                                'Circuit Breakers transition Closed → Open → Half-Open to probe downstream recovery safely.'
+                            ]
+                        },
+                        questions: [
+                            {
+                                type: 'mcq',
+                                prompt: 'In a replicated datastore with N = 5 replicas and Write Quorum W = 3, what minimum Read Quorum R guarantees overlap with the latest write?',
+                                options: [
+                                    'R = 3 (since 3 + 3 > 5)',
+                                    'R = 1 (since 3 + 1 = 4)',
+                                    'R = 2 (since 3 + 2 = 5)',
+                                    'R = 5 is strictly required'
+                                ],
+                                answer: 0,
+                                explanation: 'To guarantee at least one overlapping node between read and write sets, R + W must be strictly greater than N (3 + 3 = 6 > 5).'
+                            },
+                            {
+                                type: 'fill',
+                                prompt: 'Which Circuit Breaker state allows a limited number of test requests through to check if a failing service has recovered?',
+                                codeBefore: 'if (cooldownElapsed) breaker.setState("',
+                                codeAfter: '");',
+                                placeholder: 'STATE',
+                                validAnswers: ['HALF_OPEN', 'HALF-OPEN', 'Half-Open', 'HalfOpen'],
+                                explanation: 'The Half-Open state lets probe requests test downstream health before fully closing the circuit again.'
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'track-4',
+                code: 'TRACK 04',
+                title: 'Applied AI & Engineering Core',
+                subtitle: 'Production RAG pipelines, JVM concurrency & virtual threads, and SOLID testing.',
+                icon: 'sparkles',
+                modules: [
+                    {
+                        id: 't4-m1',
+                        title: 'Production RAG & Vector Similarity Search',
+                        difficulty: 'Foundational',
+                        duration: '14 min',
+                        xpReward: 60,
+                        creditReward: 35,
+                        brief: {
+                            heading: 'Grounding LLMs with Hybrid Vector & Lexical Retrieval',
+                            summary: 'Retrieval-Augmented Generation (RAG) embeds domain documents into dense vectors indexed via HNSW graphs, retrieving top-k relevant chunks at query time to eliminate model hallucinations.',
+                            language: 'Python / Vector DB',
+                            code: `query_vec = embed_model.encode(user_query)\nchunks = vector_index.search(\n    vector=query_vec,\n    top_k=5,\n    metric="cosine"\n)\ncontext = "\\n---\\n".join(c.text for c in chunks)\nanswer = llm.generate(system=STRICT_GROUNDING_PROMPT, context=context, query=user_query)`,
+                            takeaways: [
+                                'Semantic chunking with 10–15% overlap preserves cross-boundary context.',
+                                'Cosine similarity measures angular alignment independent of vector magnitude.',
+                                'Re-ranking retrieved candidates improves precision before feeding context to the LLM.'
+                            ]
+                        },
+                        questions: [
+                            {
+                                type: 'mcq',
+                                prompt: 'What is the primary architectural purpose of Retrieval-Augmented Generation (RAG) in enterprise apps?',
+                                options: [
+                                    'Grounding LLM responses in up-to-date, proprietary data without retraining model weights',
+                                    'Increasing GPU clock frequencies during token sampling',
+                                    'Replacing relational databases for ACID financial transactions',
+                                    'Compressing source code binaries into 8-bit integers'
+                                ],
+                                answer: 0,
+                                explanation: 'RAG injects verified, current domain context into the prompt at inference time, reducing hallucinations and avoiding costly fine-tuning.'
+                            },
+                            {
+                                type: 'fill',
+                                prompt: 'Enter the common vector similarity metric that measures the angle between two embedding vectors:',
+                                codeBefore: 'vector_index.search(vector=query_vec, top_k=5, metric="',
+                                codeAfter: '")',
+                                placeholder: 'metric',
+                                validAnswers: ['cosine'],
+                                explanation: 'Cosine similarity computes the cosine of the angle between two embedding vectors.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 't4-m2',
+                        title: 'OS Concurrency & Java 21 Virtual Threads',
+                        difficulty: 'Intermediate',
+                        duration: '16 min',
+                        xpReward: 75,
+                        creditReward: 45,
+                        brief: {
+                            heading: 'High-Throughput I/O with Project Loom Virtual Threads',
+                            summary: 'Traditional platform threads map 1:1 to heavy OS kernel threads (~1 MB stack each). Java 21 Virtual Threads mount onto carrier OS threads and unmount automatically during blocking network I/O.',
+                            language: 'Java 21',
+                            code: `try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {\n    for (String endpoint : endpoints) {\n        executor.submit(() -> fetchRemoteTelemetry(endpoint));\n    }\n} // Auto-closes and joins all virtual threads cleanly`,
+                            takeaways: [
+                                'Enables millions of concurrent blocking I/O tasks without async callback complexity.',
+                                'Avoid pinning carrier threads inside synchronized blocks during long I/O; prefer ReentrantLock.',
+                                'CPU-bound parallel computation should still use bounded ForkJoinPool / platform threads.'
+                            ]
+                        },
+                        questions: [
+                            {
+                                type: 'mcq',
+                                prompt: 'Which workload benefits most from Java 21 Virtual Threads (`newVirtualThreadPerTaskExecutor`)?',
+                                options: [
+                                    'High-concurrency network/database I/O-bound microservices',
+                                    'Single-threaded matrix multiplication benchmarks',
+                                    'GPU shader compilation pipelines',
+                                    'Sorting an in-memory array of 100 integers'
+                                ],
+                                answer: 0,
+                                explanation: 'Virtual threads unmount from OS carrier threads whenever a blocking I/O call occurs, scaling I/O-bound concurrency dramatically.'
+                            },
+                            {
+                                type: 'fill',
+                                prompt: 'Complete the Java 21 factory method that spawns a lightweight virtual thread per submitted task:',
+                                codeBefore: 'var executor = Executors.',
+                                codeAfter: '();',
+                                placeholder: 'factoryMethod',
+                                validAnswers: ['newVirtualThreadPerTaskExecutor'],
+                                explanation: 'Executors.newVirtualThreadPerTaskExecutor() creates an unbounded executor backed by lightweight JVM virtual threads.'
+                            }
+                        ]
+                    },
+                    {
+                        id: 't4-m3',
+                        title: 'SOLID Architecture & JUnit 5 Contract Testing',
+                        difficulty: 'Advanced',
+                        duration: '18 min',
+                        xpReward: 90,
+                        creditReward: 60,
+                        brief: {
+                            heading: 'Dependency Inversion & Deterministic Unit Verification',
+                            summary: 'Depending on interfaces rather than concrete infrastructure adapters (Dependency Inversion Principle) lets engineers inject fast test doubles and verify business invariants deterministically.',
+                            language: 'Java 21 / JUnit 5',
+                            code: `@Test\nvoid shouldRejectOverdraftTransfer() {\n    LedgerPort ledger = new InMemoryLedger(100_00);\n    TransferService service = new TransferService(ledger);\n\n    assertThrows(InsufficientFundsException.class,\n        () -> service.transfer("acc_1", "acc_2", 250_00));\n}`,
+                            takeaways: [
+                                'Dependency Inversion isolates core domain logic from SQL, Kafka, or HTTP frameworks.',
+                                'Deterministic tests avoid Thread.sleep(), wall-clock coupling, and shared mutable state.',
+                                'Explicit exception assertions verify failure modes as rigorously as happy paths.'
+                            ]
+                        },
+                        questions: [
+                            {
+                                type: 'mcq',
+                                prompt: 'Which SOLID principle states that high-level business modules should depend on abstractions rather than low-level infrastructure implementations?',
+                                options: [
+                                    'Dependency Inversion Principle (DIP)',
+                                    'Interface Segregation Principle (ISP)',
+                                    'Single Responsibility Principle (SRP)',
+                                    'Liskov Substitution Principle (LSP)'
+                                ],
+                                answer: 0,
+                                explanation: 'The Dependency Inversion Principle decouples domain business rules from concrete database or network drivers via interfaces.'
+                            },
+                            {
+                                type: 'fill',
+                                prompt: 'Complete the JUnit 5 assertion method that verifies an executable throws a specific exception type:',
+                                codeBefore: '',
+                                codeAfter: '(InsufficientFundsException.class, () -> service.transfer("acc_1", "acc_2", 250_00));',
+                                placeholder: 'assertionMethod',
+                                validAnswers: ['assertThrows'],
+                                explanation: 'Assertions.assertThrows verifies that invoking the lambda throws the expected exception class.'
+                            }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        /* =========================================================================
+           3. MILESTONES, PEERS & STORE CATALOG DATA
+           ========================================================================= */
+        const MILESTONE_BADGES = [
+            {
+                id: 'badge-first-module',
+                code: 'VERIFIED-01',
+                icon: 'check-circle-2',
+                title: 'First Module Verified',
+                desc: 'Complete your first engineering brief and pass its technical knowledge check.',
+                check: s => s.completedModules.length >= 1
+            },
+            {
+                id: 'badge-dsa-track',
+                code: 'TRACK-01',
+                icon: 'cpu',
+                title: 'DSA Core Certified',
+                desc: 'Verify all 3 modules in Track 01: Core Data Structures & Algorithms.',
+                check: s => ['t1-m1', 't1-m2', 't1-m3'].every(id => s.completedModules.includes(id))
+            },
+            {
+                id: 'badge-backend-track',
+                code: 'TRACK-02',
+                icon: 'server',
+                title: 'Backend Architect',
+                desc: 'Verify all 3 modules in Track 02: Full-Stack & Backend Architecture.',
+                check: s => ['t2-m1', 't2-m2', 't2-m3'].every(id => s.completedModules.includes(id))
+            },
+            {
+                id: 'badge-precision',
+                code: 'STREAK-3X',
+                icon: 'target',
+                title: 'High-Precision Engineer',
+                desc: 'Achieve a streak of 3 or more consecutive correct assessment answers.',
+                check: s => s.maxAnswerStreak >= 3
+            },
+            {
+                id: 'badge-xp-250',
+                code: 'XP-250',
+                icon: 'trending-up',
+                title: 'Senior Velocity',
+                desc: 'Accumulate at least 250 XP across curriculum modules and daily objectives.',
+                check: s => s.xp >= 250
+            },
+            {
+                id: 'badge-curriculum',
+                code: 'PRINCIPAL-12',
+                icon: 'award',
+                title: 'Principal Curriculum Fellow',
+                desc: 'Complete all 12 core modules across every engineering career track.',
+                check: s => s.completedModules.length >= 12
+            }
+        ];
+
+        const COHORT_PEERS = [
+            { id: 'p1', name: 'Aarav Sharma', title: 'Systems & Distributed Track', modules: 9, streak: 14, xp: 640 },
+            { id: 'p2', name: 'Meera Nair', title: 'Staff Backend Fellow', modules: 7, streak: 11, xp: 495 },
+            { id: 'p3', name: 'Rohan Kulkarni', title: 'Full-Stack & Cloud Track', modules: 5, streak: 6, xp: 330 },
+            { id: 'p4', name: 'Ananya Verma', title: 'Applied AI & RAG Track', modules: 3, streak: 5, xp: 190 },
+            { id: 'p5', name: 'Devansh Gupta', title: 'Core Java DSA Track', modules: 1, streak: 2, xp: 65 }
+        ];
+
+        const STORE_UTILITIES = [
+            {
+                id: 'token-refill',
+                icon: 'cpu',
+                tag: 'CAPACITY',
+                name: 'Focus Token Full Refill',
+                desc: 'Restore your Focus Token capacity back to 5/5 immediately for uninterrupted assessments.',
+                cost: 60
+            },
+            {
+                id: 'streak-pass',
+                icon: 'shield-check',
+                tag: 'PROTECTION',
+                name: 'Streak Protection Pass',
+                desc: 'Equips a protective pass badge on your telemetry bar to safeguard active study streaks.',
+                cost: 90
+            },
+            {
+                id: 'xp-booster',
+                icon: 'zap',
+                tag: '2X MULTIPLIER',
+                name: '2x XP Study Accelerator',
+                desc: 'Doubles all XP earned across your next 2 completed modules or claimed objectives.',
+                cost: 110
+            },
+            {
+                id: 'xp-grant',
+                icon: 'award',
+                tag: 'INSTANT XP',
+                name: 'Executive Lab Research Grant',
+                desc: 'Credits +100 XP directly toward your next Engineer Level promotion.',
+                cost: 120
+            }
+        ];
+
+        const STORE_TITLES = [
+            {
+                id: 'title-systems',
+                name: 'Systems Architect',
+                badge: 'Systems Architect',
+                desc: 'Displays verified distributed systems specialization beside your cohort profile.'
+            },
+            {
+                id: 'title-staff',
+                name: 'Staff Software Fellow',
+                badge: 'Staff Software Fellow',
+                desc: 'Distinguished engineering title for top-percentile assessment performers.'
+            },
+            {
+                id: 'title-ai',
+                name: 'Principal AI Engineer',
+                badge: 'Principal AI Engineer',
+                desc: 'Highlights mastery across RAG retrieval pipelines, vector search, and concurrency.'
+            }
+        ];
+
+        /* =========================================================================
+           4. AUTHENTICATION & PER-USER PERSISTENT TELEMETRY STATE (LocalStorage)
+           ========================================================================= */
+        const ACCOUNTS_KEY = 'skillthrill_accounts_v1';
+        const SESSION_KEY = 'skillthrill_active_session_v1';
+        const GLOBAL_PREFS_KEY = 'skillthrill_prefs_v1';
+
+        const TRACK_ROLE_MAP = {
+            'track-1': 'SDE / Java DSA Track',
+            'track-2': 'Full-Stack & Backend Track',
+            'track-3': 'Distributed Systems Track',
+            'track-4': 'Applied AI & CS Core Track'
+        };
+
+        const DEFAULT_STATE = {
+            username: 'Ritika Raj',
+            email: 'ritika.raj@university.edu',
+            title: 'B.Tech CSE • SDE Track',
+            preferredTrack: 'track-1',
+            xp: 0,
+            credits: 150,
+            tokens: 5,
+            maxTokens: 5,
+            streak: 1,
+            streakPass: false,
+            doubleXpCharges: 0,
+            completedModules: [],
+            unlockedTitles: ['B.Tech CSE • SDE Track', 'Software Engineer'],
+            maxAnswerStreak: 0,
+            totalAnswers: 0,
+            correctAnswers: 0,
+            daily: {
+                modulesToday: 0,
+                perfectChecksToday: 0,
+                xpToday: 0,
+                claimedIds: []
+            },
+            theme: 'light',
+            muted: false
+        };
+
+        let globalPrefs = loadGlobalPrefs();
+        let activeSessionEmail = getActiveSessionEmail();
+        let state = activeSessionEmail ? loadUserState(activeSessionEmail) : createFreshUserState(DEFAULT_STATE);
+
+        function loadGlobalPrefs() {
+            try {
+                const raw = localStorage.getItem(GLOBAL_PREFS_KEY);
+                return raw ? JSON.parse(raw) : { theme: 'light', muted: false };
+            } catch (e) {
+                return { theme: 'light', muted: false };
+            }
+        }
+
+        function saveGlobalPrefs() {
+            try {
+                localStorage.setItem(GLOBAL_PREFS_KEY, JSON.stringify(globalPrefs));
+            } catch (e) { /* Ignore */ }
+        }
+
+        function getAccountsRegistry() {
+            try {
+                const raw = localStorage.getItem(ACCOUNTS_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveAccountsRegistry(registry) {
+            try {
+                localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(registry));
+            } catch (e) { /* Ignore */ }
+        }
+
+        function getActiveSessionEmail() {
+            try {
+                return localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY) || null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function setActiveSessionEmail(email, remember = true) {
+            activeSessionEmail = email ? email.toLowerCase().trim() : null;
+            try {
+                localStorage.removeItem(SESSION_KEY);
+                sessionStorage.removeItem(SESSION_KEY);
+                if (activeSessionEmail) {
+                    if (remember) {
+                        localStorage.setItem(SESSION_KEY, activeSessionEmail);
+                    } else {
+                        sessionStorage.setItem(SESSION_KEY, activeSessionEmail);
+                    }
+                }
+            } catch (e) { /* Ignore */ }
+        }
+
+        function createFreshUserState(overrides = {}) {
+            return {
+                ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+                ...overrides,
+                theme: globalPrefs.theme,
+                muted: globalPrefs.muted,
+                daily: {
+                    ...DEFAULT_STATE.daily,
+                    ...(overrides.daily || {})
+                }
+            };
+        }
+
+        function loadUserState(email) {
+            const key = email.toLowerCase().trim();
+            const registry = getAccountsRegistry();
+            if (registry[key] && registry[key].profile) {
+                return createFreshUserState(registry[key].profile);
+            }
+            return createFreshUserState({ email: key });
+        }
+
+        function saveState() {
+            globalPrefs.theme = state.theme;
+            globalPrefs.muted = state.muted;
+            saveGlobalPrefs();
+
+            if (activeSessionEmail) {
+                const registry = getAccountsRegistry();
+                if (!registry[activeSessionEmail]) {
+                    registry[activeSessionEmail] = { password: '', profile: state };
+                } else {
+                    registry[activeSessionEmail].profile = state;
+                }
+                saveAccountsRegistry(registry);
+            }
+            renderAll();
+        }
+
+        /* =========================================================================
+           4B. AUTHENTICATION FLOW HANDLERS (Sign In, Create Account, SSO, Demo)
+           ========================================================================= */
+        function switchAuthMode(mode) {
+            SoundFX.click();
+            hideAuthError();
+            const isSignIn = mode === 'signin';
+            document.getElementById('form-signin').classList.toggle('hidden', !isSignIn);
+            document.getElementById('form-signup').classList.toggle('hidden', isSignIn);
+
+            const tabIn = document.getElementById('auth-tab-signin');
+            const tabUp = document.getElementById('auth-tab-signup');
+            if (isSignIn) {
+                tabIn.className = 'py-2 rounded-md text-xs font-semibold transition-all bg-white dark:bg-midnightCard text-slate-900 dark:text-white shadow-2xs';
+                tabUp.className = 'py-2 rounded-md text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all';
+            } else {
+                tabUp.className = 'py-2 rounded-md text-xs font-semibold transition-all bg-white dark:bg-midnightCard text-slate-900 dark:text-white shadow-2xs';
+                tabIn.className = 'py-2 rounded-md text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all';
+            }
+        }
+
+        function showAuthError(msg) {
+            SoundFX.error();
+            const box = document.getElementById('auth-error-box');
+            document.getElementById('auth-error-text').textContent = msg;
+            box.classList.remove('hidden');
+        }
+
+        function hideAuthError() {
+            document.getElementById('auth-error-box')?.classList.add('hidden');
+        }
+
+        function togglePasswordVisibility(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            if (!input || !icon) return;
+            const isHidden = input.type === 'password';
+            input.type = isHidden ? 'text' : 'password';
+            icon.setAttribute('data-lucide', isHidden ? 'eye-off' : 'eye');
+            lucide.createIcons();
+        }
+
+        function fillDemoCredentials() {
+            SoundFX.click();
+            document.getElementById('signin-email').value = 'ritika.raj@university.edu';
+            document.getElementById('signin-password').value = 'SkillThrill@2026';
+            hideAuthError();
+        }
+
+        function handleSignInSubmit(e) {
+            e.preventDefault();
+            hideAuthError();
+            const email = document.getElementById('signin-email').value.trim().toLowerCase();
+            const password = document.getElementById('signin-password').value;
+            const remember = document.getElementById('signin-remember').checked;
+
+            if (!email || !email.includes('@')) {
+                showAuthError('Please enter a valid institutional or work email address.');
+                return;
+            }
+            if (password.length < 4) {
+                showAuthError('Password must be at least 4 characters long.');
+                return;
+            }
+
+            const registry = getAccountsRegistry();
+            if (registry[email]) {
+                if (registry[email].password && registry[email].password !== password) {
+                    showAuthError('Incorrect password for this account. Please try again.');
+                    return;
+                }
+                state = createFreshUserState(registry[email].profile);
+            } else {
+                // Provision seamless workspace for first-time email sign-in
+                const derivedName = email.split('@')[0]
+                    .split(/[._-]/)
+                    .filter(Boolean)
+                    .map(part => part.charAt(0).toUpperCase() + part.slice(1))
+                    .join(' ') || 'Software Engineer';
+
+                state = createFreshUserState({
+                    username: derivedName,
+                    email,
+                    title: 'Software Engineer',
+                    xp: 0,
+                    credits: 150,
+                    tokens: 5,
+                    streak: 1,
+                    completedModules: []
+                });
+                registry[email] = { password, profile: state };
+                saveAccountsRegistry(registry);
+            }
+
+            setActiveSessionEmail(email, remember);
+            SoundFX.success();
+            saveState();
+            showToast(`Signed in as ${state.username}`, 'indigo');
+        }
+
+        function handleSignUpSubmit(e) {
+            e.preventDefault();
+            hideAuthError();
+            const fullName = document.getElementById('signup-name').value.trim();
+            const email = document.getElementById('signup-email').value.trim().toLowerCase();
+            const trackId = document.getElementById('signup-track').value;
+            const password = document.getElementById('signup-password').value;
+
+            if (fullName.length < 2) {
+                showAuthError('Please enter your full name.');
+                return;
+            }
+            if (!email || !email.includes('@')) {
+                showAuthError('Please enter a valid email address.');
+                return;
+            }
+            if (password.length < 6) {
+                showAuthError('Please create a password with at least 6 characters.');
+                return;
+            }
+
+            const roleLabel = TRACK_ROLE_MAP[trackId] || 'Software Engineer';
+            const freshProfile = createFreshUserState({
+                username: fullName,
+                email,
+                title: roleLabel,
+                preferredTrack: trackId,
+                xp: 0,
+                credits: 150,
+                tokens: 5,
+                streak: 1,
+                completedModules: [],
+                unlockedTitles: [roleLabel, 'Software Engineer']
+            });
+
+            const registry = getAccountsRegistry();
+            registry[email] = { password, profile: freshProfile };
+            saveAccountsRegistry(registry);
+
+            state = freshProfile;
+            setActiveSessionEmail(email, true);
+            SoundFX.complete();
+            saveState();
+            showToast(`Welcome to SkillThrill, ${fullName} (+150 CR)`, 'emerald');
+        }
+
+        function loginWithSSO(provider) {
+            SoundFX.click();
+            const email = provider === 'GitHub'
+                ? 'ritika.dev@github.io'
+                : 'ritika.raj@gmail.com';
+            const registry = getAccountsRegistry();
+
+            if (registry[email] && registry[email].profile) {
+                state = createFreshUserState(registry[email].profile);
+            } else {
+                state = createFreshUserState({
+                    username: 'Ritika Raj',
+                    email,
+                    title: `${provider} Verified Engineer`,
+                    xp: 50,
+                    credits: 175,
+                    tokens: 5,
+                    streak: 2,
+                    completedModules: ['t1-m1'],
+                    unlockedTitles: [`${provider} Verified Engineer`, 'Software Engineer']
+                });
+                registry[email] = { password: '', profile: state };
+                saveAccountsRegistry(registry);
+            }
+
+            setActiveSessionEmail(email, true);
+            SoundFX.success();
+            saveState();
+            showToast(`Authenticated via ${provider} SSO`, 'indigo');
+        }
+
+        function loginDemoWorkspace() {
+            SoundFX.click();
+            const demoEmail = 'ritika.raj@university.edu';
+            const registry = getAccountsRegistry();
+
+            if (registry[demoEmail] && registry[demoEmail].profile) {
+                state = createFreshUserState(registry[demoEmail].profile);
+            } else {
+                state = createFreshUserState({
+                    username: 'Ritika Raj',
+                    email: demoEmail,
+                    title: 'B.Tech CSE • SDE Track',
+                    preferredTrack: 'track-1',
+                    xp: 115,
+                    credits: 240,
+                    tokens: 5,
+                    streak: 4,
+                    completedModules: ['t1-m1', 't1-m2'],
+                    unlockedTitles: ['B.Tech CSE • SDE Track', 'Software Engineer'],
+                    maxAnswerStreak: 4,
+                    totalAnswers: 4,
+                    correctAnswers: 4
+                });
+                registry[demoEmail] = { password: '', profile: state };
+                saveAccountsRegistry(registry);
+            }
+
+            setActiveSessionEmail(demoEmail, true);
+            SoundFX.complete();
+            saveState();
+            showToast('Signed in as Ritika Raj', 'indigo');
+        }
+
+        function signOutUser() {
+            SoundFX.click();
+            closeStudioModal();
+            closeDialogModal();
+            setActiveSessionEmail(null);
+            renderAll();
+            showToast('Signed out of workspace.', 'slate');
+        }
+
+        /* =========================================================================
+           5. LEVELING, MODULE STATUS & TELEMETRY HELPERS
+           ========================================================================= */
+        function getLevelTelemetry(totalXp) {
+            let level = 1;
+            let threshold = 150;
+            let remaining = totalXp;
+
+            while (remaining >= threshold) {
+                remaining -= threshold;
+                level++;
+                threshold = Math.round(threshold * 1.3);
+            }
+
+            const percent = Math.min(100, Math.round((remaining / threshold) * 100));
+            return { level, currentXp: remaining, threshold, percent };
+        }
+
+        function getAllModulesFlat() {
+            return TRACKS.flatMap((track, tIdx) =>
+                track.modules.map((mod, mIdx) => ({
+                    ...mod,
+                    trackId: track.id,
+                    trackCode: track.code,
+                    trackTitle: track.title,
+                    trackIndex: tIdx,
+                    moduleIndex: mIdx
+                }))
+            );
+        }
+
+        function getModuleStatus(moduleId) {
+            if (state.completedModules.includes(moduleId)) return 'Completed';
+            const flat = getAllModulesFlat();
+            const idx = flat.findIndex(m => m.id === moduleId);
+            if (idx === 0) return 'In Progress';
+            const prev = flat[idx - 1];
+            if (prev && state.completedModules.includes(prev.id)) return 'In Progress';
+            return 'Locked';
+        }
+
+        function getNextInProgressModule() {
+            const flat = getAllModulesFlat();
+            return flat.find(m => getModuleStatus(m.id) === 'In Progress') || flat[flat.length - 1];
+        }
+
+        function getInitials(name) {
+            const parts = String(name || 'RR').trim().split(/\s+/);
+            if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+            return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+        }
+
+        function awardXp(baseAmount) {
+            const oldLevel = getLevelTelemetry(state.xp).level;
+            let earned = baseAmount;
+            if (state.doubleXpCharges > 0) {
+                earned = baseAmount * 2;
+                state.doubleXpCharges -= 1;
+            }
+            state.xp += earned;
+            state.daily.xpToday += earned;
+
+            const newLevel = getLevelTelemetry(state.xp).level;
+            if (newLevel > oldLevel) {
+                SoundFX.complete();
+                triggerSubtleConfetti();
+                showToast(`Milestone Reached: Promoted to Engineer Level ${newLevel}`, 'indigo');
+            }
+            return earned;
+        }
+
+        /* =========================================================================
+           6. RENDERING PIPELINE
+           ========================================================================= */
+        function renderAll() {
+            // Theme & Audio State
+            const activeTheme = activeSessionEmail ? state.theme : globalPrefs.theme;
+            const activeMuted = activeSessionEmail ? state.muted : globalPrefs.muted;
+            document.documentElement.classList.toggle('dark', activeTheme === 'dark');
+            SoundFX.muted = activeMuted;
+
+            const themeIcon = document.getElementById('icon-theme');
+            if (themeIcon) themeIcon.setAttribute('data-lucide', activeTheme === 'dark' ? 'sun' : 'moon');
+
+            document.querySelectorAll('.auth-theme-icon').forEach(el => {
+                el.setAttribute('data-lucide', activeTheme === 'dark' ? 'sun' : 'moon');
+            });
+
+            const soundIcon = document.getElementById('icon-sound');
+            if (soundIcon) soundIcon.setAttribute('data-lucide', activeMuted ? 'volume-x' : 'volume-2');
+
+            // Toggle Authentication Gate vs. Main Workspace Shell
+            const authGate = document.getElementById('auth-gate');
+            const appShell = document.getElementById('app-shell');
+            if (!activeSessionEmail) {
+                authGate.classList.remove('hidden');
+                appShell.classList.add('hidden');
+                lucide.createIcons();
+                return;
+            }
+            authGate.classList.add('hidden');
+            appShell.classList.remove('hidden');
+
+            // Top Executive Header
+            const lvl = getLevelTelemetry(state.xp);
+            document.getElementById('header-initials').textContent = getInitials(state.username);
+            document.getElementById('header-username').textContent = state.username;
+            document.getElementById('header-level').textContent = lvl.level;
+            document.getElementById('header-xp-bar').style.width = `${lvl.percent}%`;
+
+            document.getElementById('stat-streak').textContent = state.streak;
+            document.getElementById('streak-pass-badge').classList.toggle('hidden', !state.streakPass);
+            document.getElementById('stat-credits').textContent = state.credits;
+            document.getElementById('stat-tokens').textContent = state.tokens;
+
+            const boostPill = document.getElementById('header-boost-pill');
+            if (state.doubleXpCharges > 0) {
+                boostPill.classList.remove('hidden');
+                boostPill.classList.add('flex');
+                document.getElementById('header-boost-count').textContent = state.doubleXpCharges;
+            } else {
+                boostPill.classList.add('hidden');
+                boostPill.classList.remove('flex');
+            }
+
+            // Left Sidebar Telemetry & User Session Card
+            const totalMods = getAllModulesFlat().length;
+            const completedCount = state.completedModules.length;
+            document.getElementById('sidebar-path-progress').textContent = `${completedCount}/${totalMods}`;
+            document.getElementById('sidebar-user-fullname').textContent = state.username;
+            document.getElementById('sidebar-user-email').textContent = state.email || activeSessionEmail;
+            document.getElementById('sidebar-title-display').textContent = state.title;
+            document.getElementById('sidebar-total-xp').textContent = `${state.xp} XP`;
+
+            const accuracy = state.totalAnswers === 0
+                ? 100
+                : Math.round((state.correctAnswers / state.totalAnswers) * 100);
+            document.getElementById('sidebar-accuracy').textContent = `${accuracy}%`;
+
+            // Sidebar Track Summary
+            const sidebarTracksEl = document.getElementById('sidebar-track-summary');
+            sidebarTracksEl.innerHTML = TRACKS.map(track => {
+                const done = track.modules.filter(m => state.completedModules.includes(m.id)).length;
+                const pct = Math.round((done / track.modules.length) * 100);
+                return `
+                    <div onclick="switchTab('learning-path')" class="cursor-pointer p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="font-medium text-slate-700 dark:text-slate-300 truncate pr-2">${track.title.split('&')[0].trim()}</span>
+                            <span class="font-mono text-[10px] text-slate-400">${done}/${track.modules.length}</span>
+                        </div>
+                        <div class="w-full h-1 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden mt-1.5">
+                            <div class="h-full bg-indigo-600 dark:bg-indigo-500 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Hero Resume Banner
+            const nextMod = getNextInProgressModule();
+            const allDone = completedCount === totalMods;
+            document.getElementById('hero-completed-count').textContent = completedCount;
+            document.getElementById('hero-overall-bar').style.width = `${Math.round((completedCount / totalMods) * 100)}%`;
+
+            if (nextMod) {
+                document.getElementById('hero-track-tag').textContent = allDone ? 'Curriculum Complete' : `${nextMod.trackCode} • Active`;
+                document.getElementById('hero-difficulty-tag').textContent = nextMod.difficulty;
+                document.getElementById('hero-next-title').textContent = allDone
+                    ? 'All 12 Engineering Modules Verified'
+                    : `Next Module: ${nextMod.title}`;
+                document.getElementById('hero-next-desc').textContent = allDone
+                    ? 'You have completed every track in SkillThrill. Re-enter any module in Practice & Assessments to sharpen retention.'
+                    : `${nextMod.trackTitle} • Est. ${nextMod.duration} • Reward: +${nextMod.xpReward} XP & +${nextMod.creditReward} Credits.`;
+            }
+
+            renderLearningPath();
+            renderPracticeCatalog();
+            renderDailyObjectives();
+            renderMilestoneBadges();
+            renderPeerBenchmarks();
+            renderRewardsStore();
+
+            lucide.createIcons();
+        }
+
+        function getDifficultyBadgeClasses(difficulty) {
+            if (difficulty === 'Foundational') {
+                return 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-500/25';
+            }
+            if (difficulty === 'Intermediate') {
+                return 'bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-500/25';
+            }
+            return 'bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-500/25';
+        }
+
+        function renderLearningPath() {
+            const container = document.getElementById('tracks-roadmap-container');
+            container.innerHTML = TRACKS.map(track => {
+                const completedInTrack = track.modules.filter(m => state.completedModules.includes(m.id)).length;
+                const trackPct = Math.round((completedInTrack / track.modules.length) * 100);
+
+                return `
+                    <div class="bg-white dark:bg-midnightCard border border-slate-200 dark:border-midnightBorder rounded-xl p-5 sm:p-6 shadow-2xs">
+                        <!-- Track Header -->
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-midnightBorder">
+                            <div class="flex items-start gap-3">
+                                <div class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5">
+                                    <i data-lucide="${track.icon}" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-mono text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">${track.code}</span>
+                                        <span class="text-slate-300 dark:text-slate-700">•</span>
+                                        <span class="font-mono text-[11px] text-slate-500">${completedInTrack}/${track.modules.length} Verified</span>
+                                    </div>
+                                    <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mt-0.5">${track.title}</h2>
+                                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">${track.subtitle}</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-2.5 self-start sm:self-center shrink-0">
+                                <div class="w-24 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: ${trackPct}%"></div>
+                                </div>
+                                <span class="font-mono text-xs font-semibold text-slate-600 dark:text-slate-400">${trackPct}%</span>
+                            </div>
+                        </div>
+
+                        <!-- Structured 3-Column Module Roadmap Grid -->
+                        <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4">
+                            ${track.modules.map((mod, idx) => {
+                                const status = getModuleStatus(mod.id);
+                                const isCompleted = status === 'Completed';
+                                const isInProgress = status === 'In Progress';
+                                const isLocked = status === 'Locked';
+
+                                let cardBorder = 'border-slate-200 dark:border-midnightBorder bg-white dark:bg-midnightCard';
+                                let statusPill = '';
+                                let actionLabel = '';
+
+                                if (isCompleted) {
+                                    cardBorder = 'border-emerald-200 dark:border-emerald-500/30 bg-emerald-50/25 dark:bg-emerald-500/5';
+                                    statusPill = `<span class="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-400"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Completed</span>`;
+                                    actionLabel = 'Review Module';
+                                } else if (isInProgress) {
+                                    cardBorder = 'border-indigo-500 dark:border-indigo-500 ring-1 ring-indigo-500/20 bg-white dark:bg-midnightCard';
+                                    statusPill = `<span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-indigo-600 dark:text-indigo-400"><span class="w-1.5 h-1.5 rounded-full bg-indigo-600 dark:bg-indigo-400"></span> In Progress</span>`;
+                                    actionLabel = 'Start Module';
+                                } else {
+                                    cardBorder = 'border-slate-200/80 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/40 opacity-70';
+                                    statusPill = `<span class="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-slate-400"><i data-lucide="lock" class="w-3 h-3"></i> Locked</span>`;
+                                    actionLabel = 'Prerequisite Required';
+                                }
+
+                                return `
+                                    <div onclick="openStudioModal('${mod.id}')" class="enterprise-card rounded-xl border p-4 flex flex-col justify-between gap-4 ${cardBorder} ${isLocked ? 'cursor-not-allowed' : 'cursor-pointer hover:border-indigo-400 dark:hover:border-indigo-500'}">
+                                        <div class="space-y-2.5">
+                                            <div class="flex items-center justify-between gap-2">
+                                                ${statusPill}
+                                                <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded border ${getDifficultyBadgeClasses(mod.difficulty)}">${mod.difficulty}</span>
+                                            </div>
+                                            <div>
+                                                <div class="font-mono text-[10px] text-slate-400">MODULE 0${idx + 1}</div>
+                                                <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug mt-0.5">${mod.title}</h3>
+                                            </div>
+                                        </div>
+
+                                        <div class="pt-3 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-xs">
+                                            <div class="flex items-center gap-2.5 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                                                <span>${mod.duration}</span>
+                                                <span>•</span>
+                                                <span class="text-indigo-600 dark:text-indigo-400 font-semibold">+${mod.xpReward} XP</span>
+                                            </div>
+                                            <span class="font-semibold text-xs ${isLocked ? 'text-slate-400' : isInProgress ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-700 dark:text-slate-300'}">
+                                                ${actionLabel} →
+                                            </span>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderPracticeCatalog() {
+            const filter = document.getElementById('practice-filter-select')?.value || 'all';
+            const flat = getAllModulesFlat().filter(m => filter === 'all' || m.trackId === filter);
+            const grid = document.getElementById('practice-catalog-grid');
+
+            grid.innerHTML = flat.map(mod => {
+                const status = getModuleStatus(mod.id);
+                const isLocked = status === 'Locked';
+                return `
+                    <div class="enterprise-card rounded-xl border border-slate-200 dark:border-midnightBorder bg-slate-50/50 dark:bg-slate-900/40 p-4 flex flex-col justify-between gap-4 ${isLocked ? 'opacity-65' : ''}">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-[10px] font-semibold text-slate-500">${mod.trackCode} • ${mod.brief.language}</span>
+                                <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded border ${getDifficultyBadgeClasses(mod.difficulty)}">${mod.difficulty}</span>
+                            </div>
+                            <h3 class="text-sm font-bold text-slate-900 dark:text-white">${mod.title}</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2">${mod.brief.heading}</p>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                            <span class="font-mono text-xs text-slate-500">${status}</span>
+                            <button onclick="openStudioModal('${mod.id}')" ${isLocked ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${isLocked
+                                ? 'bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed'
+                                : 'bg-indigo-600 hover:bg-indigo-500 text-white'}">
+                                ${isLocked ? 'Locked' : 'Launch Studio'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function getDailyObjectivesData() {
+            return [
+                {
+                    id: 'obj-module',
+                    title: 'Complete 1 Core Engineering Module',
+                    desc: 'Finish both the technical brief and knowledge check for any curriculum module.',
+                    current: Math.min(1, state.daily.modulesToday),
+                    target: 1,
+                    credits: 35,
+                    xp: 30,
+                    claimed: state.daily.claimedIds.includes('obj-module')
+                },
+                {
+                    id: 'obj-perfect',
+                    title: 'Score 100% on a Module Assessment',
+                    desc: 'Pass all questions in a module without losing a Focus Token.',
+                    current: Math.min(1, state.daily.perfectChecksToday),
+                    target: 1,
+                    credits: 50,
+                    xp: 45,
+                    claimed: state.daily.claimedIds.includes('obj-perfect')
+                },
+                {
+                    id: 'obj-streak',
+                    title: 'Maintain a 3+ Day Active Study Streak',
+                    desc: 'Sustain consistent daily engineering practice across consecutive days.',
+                    current: Math.min(3, state.streak),
+                    target: 3,
+                    credits: 40,
+                    xp: 35,
+                    claimed: state.daily.claimedIds.includes('obj-streak')
+                }
+            ];
+        }
+
+        function renderDailyObjectives() {
+            const objectives = getDailyObjectivesData();
+            const hasClaimable = objectives.some(o => o.current >= o.target && !o.claimed);
+            document.getElementById('nav-obj-badge').classList.toggle('hidden', !hasClaimable);
+
+            const container = document.getElementById('objectives-list-container');
+            container.innerHTML = objectives.map(obj => {
+                const pct = Math.min(100, Math.round((obj.current / obj.target) * 100));
+                const ready = obj.current >= obj.target && !obj.claimed;
+
+                return `
+                    <div class="p-4 rounded-xl border border-slate-200 dark:border-midnightBorder bg-slate-50/60 dark:bg-slate-900/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1.5 flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="text-sm font-bold text-slate-900 dark:text-white">${obj.title}</h3>
+                                <span class="font-mono text-xs font-semibold text-slate-500">${obj.current} / ${obj.target}</span>
+                            </div>
+                            <p class="text-xs text-slate-600 dark:text-slate-400">${obj.desc}</p>
+                            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden pt-0">
+                                <div class="h-full bg-indigo-600 dark:bg-indigo-500 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+                            </div>
+                        </div>
+
+                        <div class="shrink-0">
+                            ${obj.claimed ? `
+                                <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/25 font-mono text-xs font-semibold">
+                                    <i data-lucide="check" class="w-3.5 h-3.5"></i> Claimed
+                                </span>
+                            ` : ready ? `
+                                <button onclick="claimObjective('${obj.id}')" class="w-full sm:w-auto px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs shadow-xs transition-colors">
+                                    Claim +${obj.credits} CR & +${obj.xp} XP
+                                </button>
+                            ` : `
+                                <span class="inline-block px-3.5 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-mono text-xs">
+                                    +${obj.credits} CR • +${obj.xp} XP
+                                </span>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderMilestoneBadges() {
+            const grid = document.getElementById('milestone-badges-grid');
+            grid.innerHTML = MILESTONE_BADGES.map(badge => {
+                const earned = badge.check(state);
+                return `
+                    <div class="p-4 rounded-xl border transition-all ${earned
+                        ? 'border-indigo-200 dark:border-indigo-500/35 bg-indigo-50/30 dark:bg-indigo-500/10'
+                        : 'border-slate-200 dark:border-midnightBorder bg-slate-50/50 dark:bg-slate-900/30 opacity-60'}">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-9 h-9 rounded-lg flex items-center justify-center ${earned
+                                ? 'bg-indigo-600 text-white'
+                                : 'bg-slate-200 dark:bg-slate-800 text-slate-400'}">
+                                <i data-lucide="${badge.icon}" class="w-4 h-4"></i>
+                            </div>
+                            <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500">
+                                ${badge.code}
+                            </span>
+                        </div>
+                        <h4 class="text-sm font-bold text-slate-900 dark:text-white">${badge.title}</h4>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">${badge.desc}</p>
+                        <div class="mt-3 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 font-mono text-[11px] font-semibold ${earned ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}">
+                            ${earned ? 'VERIFIED CREDENTIAL' : 'IN PROGRESS'}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderPeerBenchmarks() {
+            const rows = [
+                ...COHORT_PEERS.map(p => ({ ...p, isUser: false })),
+                {
+                    id: 'user',
+                    name: state.username,
+                    title: state.title,
+                    modules: state.completedModules.length,
+                    streak: state.streak,
+                    xp: state.xp,
+                    isUser: true
+                }
+            ].sort((a, b) => b.xp - a.xp);
+
+            const rank = rows.findIndex(r => r.isUser) + 1;
+            document.getElementById('benchmark-user-rank').textContent = `#${rank}`;
+
+            const tbody = document.getElementById('benchmarks-table-body');
+            tbody.innerHTML = rows.map((row, idx) => {
+                const position = idx + 1;
+                return `
+                    <tr class="${row.isUser ? 'bg-indigo-50/70 dark:bg-indigo-500/10 font-semibold' : 'hover:bg-slate-50/80 dark:hover:bg-slate-800/40'} transition-colors">
+                        <td class="py-3.5 px-4 font-mono text-xs ${position <= 3 ? 'text-indigo-600 dark:text-indigo-400 font-bold' : 'text-slate-500'}">
+                            #${position}
+                        </td>
+                        <td class="py-3.5 px-4">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-7 h-7 rounded-md ${row.isUser ? 'bg-indigo-600 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300'} font-mono text-[11px] font-bold flex items-center justify-center shrink-0">
+                                    ${getInitials(row.name)}
+                                </div>
+                                <div>
+                                    <div class="text-slate-900 dark:text-white flex items-center gap-2">
+                                        <span>${escapeHtml(row.name)}</span>
+                                        ${row.isUser ? '<span class="font-mono text-[10px] px-1.5 py-0.2 rounded bg-indigo-600 text-white">YOU</span>' : ''}
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-3.5 px-4 text-xs text-slate-600 dark:text-slate-400">${escapeHtml(row.title)}</td>
+                        <td class="py-3.5 px-4 text-right font-mono text-xs text-slate-700 dark:text-slate-300">${row.modules}/12</td>
+                        <td class="py-3.5 px-4 text-right font-mono text-xs text-amber-600 dark:text-amber-400">${row.streak}d</td>
+                        <td class="py-3.5 px-4 text-right font-mono text-xs font-bold text-slate-900 dark:text-white">${row.xp} XP</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderRewardsStore() {
+            document.getElementById('store-credits-balance').textContent = state.credits;
+
+            const utilGrid = document.getElementById('store-utilities-grid');
+            utilGrid.innerHTML = STORE_UTILITIES.map(item => {
+                const canAfford = state.credits >= item.cost;
+                return `
+                    <div class="enterprise-card rounded-xl border border-slate-200 dark:border-midnightBorder bg-slate-50/50 dark:bg-slate-900/40 p-4 flex flex-col justify-between gap-4">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <div class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/25 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                                    <i data-lucide="${item.icon}" class="w-4 h-4"></i>
+                                </div>
+                                <span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500">${item.tag}</span>
+                            </div>
+                            <h4 class="text-sm font-bold text-slate-900 dark:text-white">${item.name}</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${item.desc}</p>
+                        </div>
+
+                        <button onclick="redeemUtility('${item.id}')" ${!canAfford ? 'disabled' : ''} class="w-full py-2 px-3 rounded-lg font-mono text-xs font-semibold transition-colors ${canAfford
+                            ? 'bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white'
+                            : 'bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed'}">
+                            Redeem • ${item.cost} CR
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            const titlesGrid = document.getElementById('store-titles-grid');
+            titlesGrid.innerHTML = STORE_TITLES.map(item => {
+                const owned = state.unlockedTitles.includes(item.badge);
+                const active = state.title === item.badge;
+                const canAfford = state.credits >= item.cost;
+
+                let btnMarkup = '';
+                if (active) {
+                    btnMarkup = `<button disabled class="w-full py-2 px-3 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30 font-mono text-xs font-semibold">Active Title</button>`;
+                } else if (owned) {
+                    btnMarkup = `<button onclick="equipTitle('${item.id}')" class="w-full py-2 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition-colors">Equip Title</button>`;
+                } else {
+                    btnMarkup = `
+                        <button onclick="redeemTitle('${item.id}')" ${!canAfford ? 'disabled' : ''} class="w-full py-2 px-3 rounded-lg font-mono text-xs font-semibold transition-colors ${canAfford
+                            ? 'bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white'
+                            : 'bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed'}">
+                            Unlock • ${item.cost} CR
+                        </button>
+                    `;
+                }
+
+                return `
+                    <div class="enterprise-card rounded-xl border border-slate-200 dark:border-midnightBorder bg-slate-50/50 dark:bg-slate-900/40 p-4 flex flex-col justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <span class="font-mono text-[10px] uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-semibold">Cohort Distinction</span>
+                            <h4 class="text-sm font-bold text-slate-900 dark:text-white">${item.name}</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${item.desc}</p>
+                        </div>
+                        ${btnMarkup}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /* =========================================================================
+           7. NAVIGATION, OBJECTIVES & REWARD REDEMPTIONS
+           ========================================================================= */
+        function switchTab(tabId) {
+            SoundFX.click();
+            const views = ['learning-path', 'practice-studio', 'daily-objectives', 'peer-benchmarks', 'rewards-store'];
+            views.forEach(v => {
+                document.getElementById(`view-${v}`).classList.toggle('hidden', v !== tabId);
+            });
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const isActive = btn.dataset.nav === tabId;
+                if (isActive) {
+                    btn.className = 'nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-semibold transition-colors bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300';
+                } else {
+                    btn.className = 'nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors';
+                }
+            });
+
+            // Close mobile sidebar if open
+            const sidebar = document.getElementById('left-sidebar');
+            if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+                toggleMobileSidebar();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileSidebar() {
+            const sidebar = document.getElementById('left-sidebar');
+            const backdrop = document.getElementById('mobile-sidebar-backdrop');
+            const isClosed = sidebar.classList.contains('-translate-x-full');
+            sidebar.classList.toggle('-translate-x-full', !isClosed);
+            backdrop.classList.toggle('hidden', !isClosed);
+        }
+
+        function toggleTheme() {
+            SoundFX.click();
+            if (activeSessionEmail) {
+                state.theme = state.theme === 'light' ? 'dark' : 'light';
+                saveState();
+            } else {
+                globalPrefs.theme = globalPrefs.theme === 'light' ? 'dark' : 'light';
+                saveGlobalPrefs();
+                renderAll();
+            }
+        }
+
+        function toggleSound() {
+            if (activeSessionEmail) {
+                state.muted = !state.muted;
+                if (!state.muted) SoundFX.click();
+                saveState();
+            } else {
+                globalPrefs.muted = !globalPrefs.muted;
+                if (!globalPrefs.muted) SoundFX.click();
+                saveGlobalPrefs();
+                renderAll();
+            }
+        }
+
+        function claimObjective(objId) {
+            const obj = getDailyObjectivesData().find(o => o.id === objId);
+            if (!obj || obj.claimed || obj.current < obj.target) return;
+
+            state.daily.claimedIds.push(objId);
+            state.credits += obj.credits;
+            const gainedXp = awardXp(obj.xp);
+            SoundFX.complete();
+            showToast(`Objective Claimed: +${obj.credits} Credits & +${gainedXp} XP`, 'emerald');
+            saveState();
+        }
+
+        function redeemUtility(itemId) {
+            const item = STORE_UTILITIES.find(i => i.id === itemId);
+            if (!item || state.credits < item.cost) return;
+
+            if (item.id === 'token-refill') {
+                if (state.tokens >= state.maxTokens) {
+                    showToast('Focus Tokens are already at 5/5 capacity.', 'slate');
+                    return;
+                }
+                state.credits -= item.cost;
+                state.tokens = state.maxTokens;
+                SoundFX.success();
+                showToast('Focus Tokens restored to 5/5.', 'indigo');
+            } else if (item.id === 'streak-pass') {
+                if (state.streakPass) {
+                    showToast('Streak Protection Pass is already equipped.', 'slate');
+                    return;
+                }
+                state.credits -= item.cost;
+                state.streakPass = true;
+                SoundFX.success();
+                showToast('Streak Protection Pass equipped.', 'indigo');
+            } else if (item.id === 'xp-booster') {
+                state.credits -= item.cost;
+                state.doubleXpCharges += 2;
+                SoundFX.success();
+                showToast('Activated 2x XP Study Booster (2 module charges).', 'indigo');
+            } else if (item.id === 'xp-grant') {
+                state.credits -= item.cost;
+                SoundFX.success();
+                const gained = awardXp(100);
+                showToast(`Executive Lab Grant applied: +${gained} XP.`, 'indigo');
+            }
+
+            saveState();
+        }
+
+        function redeemTitle(itemId) {
+            const item = STORE_TITLES.find(i => i.id === itemId);
+            if (!item || state.credits < item.cost || state.unlockedTitles.includes(item.badge)) return;
+
+            state.credits -= item.cost;
+            state.unlockedTitles.push(item.badge);
+            state.title = item.badge;
+            SoundFX.complete();
+            showToast(`Unlocked & Equipped Title: ${item.badge}`, 'indigo');
+            saveState();
+        }
+
+        function equipTitle(itemId) {
+            const item = STORE_TITLES.find(i => i.id === itemId);
+            if (!item || !state.unlockedTitles.includes(item.badge)) return;
+            SoundFX.click();
+            state.title = item.badge;
+            showToast(`Equipped Title: ${item.badge}`, 'slate');
+            saveState();
+        }
+
+        /* =========================================================================
+           8. INTERACTIVE LEARNING & ASSESSMENT STUDIO ENGINE
+           ========================================================================= */
+        let studioSession = null;
+
+        function launchNextActiveModule() {
+            const mod = getNextInProgressModule();
+            if (mod) openStudioModal(mod.id);
+        }
+
+        function openStudioModal(moduleId) {
+            const status = getModuleStatus(moduleId);
+            if (status === 'Locked') {
+                SoundFX.error();
+                showToast('Complete the prerequisite module first to unlock this assessment.', 'amber');
+                return;
+            }
+
+            if (state.tokens <= 0) {
+                SoundFX.error();
+                openOutOfTokensDialog();
+                return;
+            }
+
+            const mod = getAllModulesFlat().find(m => m.id === moduleId);
+            if (!mod) return;
+
+            SoundFX.click();
+            studioSession = {
+                mod,
+                step: 0, // 0 = Technical Brief, 1..N = Knowledge Checks, N+1 = Completion Summary
+                selectedMcq: null,
+                fillText: '',
+                evaluated: false,
+                isCorrect: false,
+                sessionStreak: 0,
+                mistakes: 0,
+                earnedXp: 0,
+                earnedCredits: 0
+            };
+
+            document.getElementById('studio-modal').classList.remove('hidden');
+            renderStudioStep();
+        }
+
+        function closeStudioModal() {
+            SoundFX.click();
+            document.getElementById('studio-modal').classList.add('hidden');
+            studioSession = null;
+        }
+
+        function renderStudioStep() {
+            if (!studioSession) return;
+            const { mod, step, sessionStreak } = studioSession;
+            const totalSteps = 1 + mod.questions.length;
+            const progressPct = Math.min(100, Math.round((step / totalSteps) * 100));
+
+            document.getElementById('studio-track-label').textContent = mod.trackCode;
+            document.getElementById('studio-module-title').textContent = mod.title;
+            document.getElementById('studio-step-text').textContent = step <= mod.questions.length
+                ? `Step ${step + 1} of ${totalSteps}`
+                : 'Verified';
+            document.getElementById('studio-progress-bar').style.width = `${progressPct}%`;
+            document.getElementById('studio-tokens-count').textContent = state.tokens;
+
+            const streakBadge = document.getElementById('studio-streak-badge');
+            if (sessionStreak >= 2) {
+                streakBadge.classList.remove('hidden');
+                document.getElementById('studio-streak-text').textContent = `${sessionStreak}x Streak`;
+            } else {
+                streakBadge.classList.add('hidden');
+            }
+
+            const feedbackBanner = document.getElementById('studio-feedback-banner');
+            feedbackBanner.classList.add('hidden');
+
+            const bodyEl = document.getElementById('studio-body');
+            const primaryBtn = document.getElementById('studio-primary-btn');
+            const secondaryBtn = document.getElementById('studio-secondary-btn');
+            const footerMeta = document.getElementById('studio-footer-meta');
+
+            // STEP 0: TECHNICAL BRIEF & REFERENCE IMPLEMENTATION
+            if (step === 0) {
+                secondaryBtn.classList.add('hidden');
+                footerMeta.innerHTML = `Completion Reward: <span class="text-indigo-600 dark:text-indigo-400 font-semibold">+${mod.xpReward} XP</span> • <span class="text-amber-600 dark:text-amber-400 font-semibold">+${mod.creditReward} Credits</span>`;
+                primaryBtn.textContent = 'Start Knowledge Check →';
+                primaryBtn.disabled = false;
+                primaryBtn.className = 'px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors';
+
+                bodyEl.innerHTML = `
+                    <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-6 space-y-4">
+                            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                                <i data-lucide="file-text" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400"></i>
+                                <span>TECHNICAL BRIEF • ${mod.duration.toUpperCase()}</span>
+                            </div>
+                            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">${mod.brief.heading}</h2>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${mod.brief.summary}</p>
+
+                            <div class="pt-2 space-y-2">
+                                <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">Architectural Takeaways</div>
+                                <ul class="space-y-2">
+                                    ${mod.brief.takeaways.map(t => `
+                                        <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                                            <i data-lucide="check" class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5"></i>
+                                            <span>${t}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-6 flex flex-col">
+                            <div class="flex-1 rounded-xl bg-slate-950 border border-slate-800 overflow-hidden flex flex-col">
+                                <div class="px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between font-mono text-[11px] text-slate-400">
+                                    <span>REFERENCE IMPLEMENTATION</span>
+                                    <span class="text-indigo-400 font-semibold">${mod.brief.language}</span>
+                                </div>
+                                <pre class="p-4 font-mono text-xs sm:text-[13px] text-slate-200 leading-relaxed overflow-x-auto flex-1"><code>${escapeHtml(mod.brief.code)}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            // STEP 1..N: SPLIT-VIEW KNOWLEDGE CHECK
+            else if (step <= mod.questions.length) {
+                const qIndex = step - 1;
+                const q = mod.questions[qIndex];
+
+                secondaryBtn.classList.remove('hidden');
+                secondaryBtn.textContent = '← Review Technical Brief';
+                footerMeta.innerHTML = `Assessment Check <span class="font-semibold text-slate-900 dark:text-white">${step} of ${mod.questions.length}</span>`;
+
+                if (!studioSession.evaluated) {
+                    const ready = q.type === 'mcq'
+                        ? studioSession.selectedMcq !== null
+                        : studioSession.fillText.trim().length > 0;
+                    primaryBtn.textContent = 'Submit Response';
+                    primaryBtn.disabled = !ready;
+                    primaryBtn.className = ready
+                        ? 'px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors'
+                        : 'px-5 py-2.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-400 text-xs sm:text-sm font-semibold cursor-not-allowed';
+                } else {
+                    primaryBtn.textContent = step === mod.questions.length ? 'Complete Verification' : 'Next Question →';
+                    primaryBtn.disabled = false;
+                    primaryBtn.className = 'px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors';
+                }
+
+                // Left Reference Context + Right Interactive Assessment
+                let challengeMarkup = '';
+                if (q.type === 'mcq') {
+                    challengeMarkup = `
+                        <div class="space-y-2.5">
+                            ${q.options.map((opt, idx) => {
+                                let optClasses = 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 hover:border-indigo-400 dark:hover:border-indigo-500';
+                                if (studioSession.evaluated) {
+                                    if (idx === q.answer) {
+                                        optClasses = 'border-emerald-500 bg-emerald-50/70 dark:bg-emerald-500/15 text-emerald-900 dark:text-emerald-200 font-semibold';
+                                    } else if (idx === studioSession.selectedMcq && idx !== q.answer) {
+                                        optClasses = 'border-rose-500 bg-rose-50/70 dark:bg-rose-500/15 text-rose-800 dark:text-rose-200 animate-shake';
+                                    } else {
+                                        optClasses = 'border-slate-200 dark:border-slate-800 opacity-50';
+                                    }
+                                } else if (studioSession.selectedMcq === idx) {
+                                    optClasses = 'border-indigo-600 dark:border-indigo-500 bg-indigo-50/60 dark:bg-indigo-500/15 ring-1 ring-indigo-500/30 font-medium';
+                                }
+
+                                return `
+                                    <button onclick="selectStudioMcq(${idx})" ${studioSession.evaluated ? 'disabled' : ''} class="w-full text-left p-3.5 rounded-xl border transition-all flex items-start gap-3 ${optClasses}">
+                                        <span class="w-6 h-6 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">
+                                            ${String.fromCharCode(65 + idx)}
+                                        </span>
+                                        <span class="text-xs sm:text-sm leading-snug">${escapeHtml(opt)}</span>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    `;
+                } else {
+                    challengeMarkup = `
+                        <div class="space-y-3">
+                            <div class="rounded-xl bg-slate-950 border border-slate-800 p-4 font-mono text-xs sm:text-sm text-slate-200 leading-loose overflow-x-auto">
+                                <span class="whitespace-pre-wrap">${escapeHtml(q.codeBefore)}</span><input
+                                    id="studio-fill-input"
+                                    type="text"
+                                    value="${escapeHtml(studioSession.fillText)}"
+                                    oninput="updateStudioFill(this.value)"
+                                    onkeydown="if(event.key==='Enter' && !document.getElementById('studio-primary-btn').disabled) handleStudioPrimary()"
+                                    ${studioSession.evaluated ? 'disabled' : ''}
+                                    placeholder="${q.placeholder}"
+                                    autocomplete="off"
+                                    spellcheck="false"
+                                    class="mx-1 px-2.5 py-0.5 rounded bg-slate-900 border ${studioSession.evaluated ? (studioSession.isCorrect ? 'border-emerald-500 text-emerald-400' : 'border-rose-500 text-rose-400') : 'border-indigo-500 text-amber-300'} focus:outline-none w-36 text-center font-semibold"
+                                /><span class="whitespace-pre-wrap">${escapeHtml(q.codeAfter)}</span>
+                            </div>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Enter the exact identifier, keyword, or HTTP status code to complete the implementation.</p>
+                        </div>
+                    `;
+                    if (!studioSession.evaluated) {
+                        setTimeout(() => document.getElementById('studio-fill-input')?.focus(), 40);
+                    }
+                }
+
+                bodyEl.innerHTML = `
+                    <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Left Context Reference -->
+                        <div class="lg:col-span-5 space-y-3">
+                            <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">Reference Context</div>
+                            <div class="rounded-xl bg-slate-950 border border-slate-800 p-3.5 overflow-x-auto">
+                                <div class="font-mono text-[10px] text-indigo-400 mb-2">${mod.brief.language}</div>
+                                <pre class="font-mono text-[11px] sm:text-xs text-slate-300 leading-relaxed"><code>${escapeHtml(mod.brief.code)}</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- Right Interactive Question -->
+                        <div class="lg:col-span-7 space-y-4">
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/25 font-mono text-[11px] font-semibold text-indigo-700 dark:text-indigo-300">
+                                ${q.type === 'mcq' ? 'ARCHITECTURE & CONCEPT CHECK' : 'CODE COMPLETION CHECK'}
+                            </div>
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug">${q.prompt}</h3>
+                            ${challengeMarkup}
+                        </div>
+                    </div>
+                `;
+
+                if (studioSession.evaluated) {
+                    feedbackBanner.classList.remove('hidden');
+                    const fIcon = document.getElementById('studio-feedback-icon');
+                    const fTitle = document.getElementById('studio-feedback-title');
+                    const fDesc = document.getElementById('studio-feedback-desc');
+
+                    if (studioSession.isCorrect) {
+                        feedbackBanner.className = 'px-6 py-3.5 border-t border-emerald-200 dark:border-emerald-500/30 bg-emerald-50/90 dark:bg-emerald-500/10 text-emerald-900 dark:text-emerald-200';
+                        fIcon.className = 'w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5';
+                        fIcon.innerHTML = '<i data-lucide="check" class="w-4 h-4 stroke-[2.5]"></i>';
+                        fTitle.textContent = sessionStreak >= 2 ? `Verified (${sessionStreak}x Answer Streak)` : 'Verified Correct';
+                    } else {
+                        feedbackBanner.className = 'px-6 py-3.5 border-t border-rose-200 dark:border-rose-500/30 bg-rose-50/90 dark:bg-rose-500/10 text-rose-900 dark:text-rose-200';
+                        fIcon.className = 'w-7 h-7 rounded-lg bg-rose-600 text-white flex items-center justify-center shrink-0 mt-0.5';
+                        fIcon.innerHTML = '<i data-lucide="alert-circle" class="w-4 h-4 stroke-[2.5]"></i>';
+                        fTitle.textContent = 'Incorrect Response (-1 Focus Token)';
+                    }
+                    fDesc.textContent = q.explanation;
+                }
+            }
+            // STEP N+1: MODULE COMPLETION SUMMARY
+            else {
+                secondaryBtn.classList.add('hidden');
+                document.getElementById('studio-progress-bar').style.width = '100%';
+                footerMeta.innerHTML = 'Module Status: <span class="text-emerald-600 dark:text-emerald-400 font-semibold">Verified</span>';
+                primaryBtn.textContent = 'Return to Learning Path';
+                primaryBtn.disabled = false;
+                primaryBtn.className = 'px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors';
+
+                bodyEl.innerHTML = `
+                    <div class="p-8 sm:p-10 max-w-xl mx-auto text-center space-y-5">
+                        <div class="w-12 h-12 mx-auto rounded-xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                            <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <div class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold">Module Verification Complete</div>
+                            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">${mod.title}</h2>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Telemetry updated and next curriculum module unlocked.</p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 pt-2">
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+                                <div class="font-mono text-xl font-bold text-indigo-600 dark:text-indigo-400">+${studioSession.earnedXp} XP</div>
+                                <div class="text-xs text-slate-500 mt-0.5">Experience Earned</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+                                <div class="font-mono text-xl font-bold text-amber-600 dark:text-amber-400">+${studioSession.earnedCredits} CR</div>
+                                <div class="text-xs text-slate-500 mt-0.5">Skill Credits</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            lucide.createIcons();
+        }
+
+        function selectStudioMcq(idx) {
+            if (!studioSession || studioSession.evaluated) return;
+            SoundFX.click();
+            studioSession.selectedMcq = idx;
+            renderStudioStep();
+        }
+
+        function updateStudioFill(val) {
+            if (!studioSession || studioSession.evaluated) return;
+            studioSession.fillText = val;
+            const primaryBtn = document.getElementById('studio-primary-btn');
+            const ready = val.trim().length > 0;
+            primaryBtn.disabled = !ready;
+            primaryBtn.className = ready
+                ? 'px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors'
+                : 'px-5 py-2.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-400 text-xs sm:text-sm font-semibold cursor-not-allowed';
+        }
+
+        function handleStudioSecondary() {
+            if (!studioSession) return;
+            SoundFX.click();
+            studioSession.step = 0;
+            studioSession.evaluated = false;
+            studioSession.selectedMcq = null;
+            studioSession.fillText = '';
+            renderStudioStep();
+        }
+
+        function handleStudioPrimary() {
+            if (!studioSession) return;
+            const { mod, step } = studioSession;
+
+            // Step 0 -> Step 1
+            if (step === 0) {
+                SoundFX.click();
+                studioSession.step = 1;
+                renderStudioStep();
+                return;
+            }
+
+            // Completion Screen -> Close
+            if (step > mod.questions.length) {
+                closeStudioModal();
+                return;
+            }
+
+            // Evaluate Current Question
+            const q = mod.questions[step - 1];
+            if (!studioSession.evaluated) {
+                let correct = false;
+                if (q.type === 'mcq') {
+                    correct = studioSession.selectedMcq === q.answer;
+                } else {
+                    const cleaned = studioSession.fillText.trim().toLowerCase();
+                    correct = q.validAnswers.some(ans => ans.toLowerCase() === cleaned);
+                }
+
+                studioSession.evaluated = true;
+                studioSession.isCorrect = correct;
+                state.totalAnswers += 1;
+
+                if (correct) {
+                    SoundFX.success();
+                    state.correctAnswers += 1;
+                    studioSession.sessionStreak += 1;
+                    if (studioSession.sessionStreak > state.maxAnswerStreak) {
+                        state.maxAnswerStreak = studioSession.sessionStreak;
+                    }
+                } else {
+                    SoundFX.error();
+                    studioSession.sessionStreak = 0;
+                    studioSession.mistakes += 1;
+                    state.tokens = Math.max(0, state.tokens - 1);
+                }
+
+                saveState();
+                renderStudioStep();
+
+                if (!correct && state.tokens <= 0) {
+                    setTimeout(() => {
+                        closeStudioModal();
+                        openOutOfTokensDialog();
+                    }, 1200);
+                }
+                return;
+            }
+
+            // Advance to Next Question or Final Verification
+            studioSession.step += 1;
+            studioSession.evaluated = false;
+            studioSession.selectedMcq = null;
+            studioSession.fillText = '';
+
+            if (studioSession.step > mod.questions.length) {
+                const alreadyCompleted = state.completedModules.includes(mod.id);
+                const streakBonus = studioSession.sessionStreak >= 2 ? 15 : 0;
+                const rawXp = alreadyCompleted ? Math.round(mod.xpReward * 0.5) + streakBonus : mod.xpReward + streakBonus;
+                const creditsGained = alreadyCompleted ? 10 : mod.creditReward;
+
+                if (!alreadyCompleted) {
+                    state.completedModules.push(mod.id);
+                }
+                state.daily.modulesToday += 1;
+                if (studioSession.mistakes === 0) {
+                    state.daily.perfectChecksToday += 1;
+                }
+                state.credits += creditsGained;
+                const finalXp = awardXp(rawXp);
+
+                studioSession.earnedXp = finalXp;
+                studioSession.earnedCredits = creditsGained;
+
+                SoundFX.complete();
+                triggerSubtleConfetti();
+                saveState();
+            }
+
+            renderStudioStep();
+        }
+
+        /* =========================================================================
+           9. DIALOGS, TOASTS & UTILITIES
+           ========================================================================= */
+        function openOutOfTokensDialog() {
+            document.getElementById('dialog-title').textContent = 'Focus Tokens Depleted (0/5)';
+            document.getElementById('dialog-content').innerHTML = `
+                <p class="leading-relaxed">Your Focus Tokens have reached zero. Redeem a <strong>Focus Token Refill</strong> in Rewards & Perks using Skill Credits, or request a complimentary practice recharge.</p>
+            `;
+            document.getElementById('dialog-actions').innerHTML = `
+                <button onclick="grantPracticeRecharge()" class="px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">
+                    Practice Recharge (+2 Tokens)
+                </button>
+                <button onclick="closeDialogModal(); switchTab('rewards-store');" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">
+                    Open Rewards Store
+                </button>
+            `;
+            document.getElementById('dialog-modal').classList.remove('hidden');
+        }
+
+        function grantPracticeRecharge() {
+            state.tokens = 2;
+            SoundFX.success();
+            closeDialogModal();
+            showToast('Focus Tokens recharged to 2/5.', 'indigo');
+            saveState();
+        }
+
+        function openEditProfileModal() {
+            SoundFX.click();
+            document.getElementById('dialog-title').textContent = 'Learner Profile Settings';
+            document.getElementById('dialog-content').innerHTML = `
+                <div class="space-y-3">
+                    <div>
+                        <label class="block font-mono text-[11px] uppercase text-slate-400 mb-1">Full Name</label>
+                        <input id="profile-name-input" type="text" maxlength="24" value="${escapeHtml(state.username)}" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-medium focus:outline-none focus:border-indigo-500" />
+                    </div>
+                    <div>
+                        <label class="block font-mono text-[11px] uppercase text-slate-400 mb-1">Active Title</label>
+                        <select id="profile-title-select" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm font-medium focus:outline-none focus:border-indigo-500">
+                            ${state.unlockedTitles.map(t => `<option value="${escapeHtml(t)}" ${t === state.title ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}
+                        </select>
+                    </div>
+                </div>
+            `;
+            document.getElementById('dialog-actions').innerHTML = `
+                <button onclick="closeDialogModal()" class="px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold">Cancel</button>
+                <button onclick="saveProfileChanges()" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">Save Changes</button>
+            `;
+            document.getElementById('dialog-modal').classList.remove('hidden');
+        }
+
+        function saveProfileChanges() {
+            const newName = document.getElementById('profile-name-input')?.value.trim();
+            const newTitle = document.getElementById('profile-title-select')?.value;
+            if (newName) state.username = newName;
+            if (newTitle) state.title = newTitle;
+            closeDialogModal();
+            saveState();
+            showToast('Learner profile updated.', 'slate');
+        }
+
+        function promptResetProgress() {
+            SoundFX.click();
+            document.getElementById('dialog-title').textContent = 'Reset Learning Telemetry?';
+            document.getElementById('dialog-content').innerHTML = `
+                <p class="leading-relaxed">This action clears all completed modules, XP, earned badges, and unlocked titles from local storage. Do you want to continue?</p>
+            `;
+            document.getElementById('dialog-actions').innerHTML = `
+                <button onclick="closeDialogModal()" class="px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold">Cancel</button>
+                <button onclick="executeResetProgress()" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold">Reset Telemetry</button>
+            `;
+            document.getElementById('dialog-modal').classList.remove('hidden');
+        }
+
+        function executeResetProgress() {
+            const currentEmail = activeSessionEmail;
+            const preservedName = state.username;
+            const preservedTitle = state.title;
+            state = createFreshUserState({
+                username: preservedName,
+                email: currentEmail,
+                title: preservedTitle,
+                unlockedTitles: [preservedTitle, 'Software Engineer']
+            });
+            closeDialogModal();
+            saveState();
+            showToast('Telemetry reset to baseline.', 'slate');
+        }
+
+        function closeDialogModal() {
+            document.getElementById('dialog-modal').classList.add('hidden');
+        }
+
+        function showToast(message, tone = 'slate') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+
+            let toneClass = 'bg-slate-900 text-white border-slate-800 dark:bg-slate-800 dark:border-slate-700';
+            if (tone === 'indigo') toneClass = 'bg-indigo-600 text-white border-indigo-500';
+            if (tone === 'emerald') toneClass = 'bg-emerald-600 text-white border-emerald-500';
+            if (tone === 'amber') toneClass = 'bg-amber-600 text-white border-amber-500';
+
+            toast.className = `px-4 py-2.5 rounded-lg border shadow-lg text-xs font-medium transition-all duration-200 transform translate-y-2 opacity-0 ${toneClass}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 220);
+            }, 3000);
+        }
+
+        function triggerSubtleConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 45,
+                    spread: 55,
+                    colors: ['#4F46E5', '#059669', '#D97706'],
+                    origin: { y: 0.7 }
+                });
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAll();
+        });
+    </script>
+</body>
+</html>
